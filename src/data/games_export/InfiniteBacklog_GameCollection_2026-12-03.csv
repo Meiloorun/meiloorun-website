@@ -54,7 +54,7 @@ IGDB ID,Game name,Game release date,IGDB Edition ID,Game Edition name,Platform,T
 149353,"Deducto",2022-02-10,,,Windows PC,,Played,Continuous,Owned,Free-to-play,,Digital,Steam,,21,,,,"","",,"",,,,"",,2022-09-12,"Steam Store",,,,,,"",7,7,5,,6,7,,2024-08-30T01:39:20.000Z,2026-08-19T09:28:52.000Z
 178351,"Crab Game",2021-10-29,,,Windows PC,,Played,Continuous,Owned,Free-to-play,,Digital,Steam,,13,,,,"","",,"",,,,"",,2022-09-13,"Steam Store",,,,,,"",6,7,4,,5,5,,2024-08-30T01:39:20.000Z,2026-08-19T09:28:24.000Z
 200165,"Call of Duty: Modern Warfare II",2022-10-28,,,Windows PC,,Played,Continuous,Owned,Free-to-play,,Digital,Steam,,1881,,,,"","",,"",,,,"",,2022-11-16,"Steam Store",,,,,,"",6,7,6,6,8,6,,2024-08-30T01:39:20.000Z,2026-08-19T09:29:32.000Z
-301298,"Deadlock",,,,Windows PC,,Played,Continuous,Owned,Free-to-play,,Digital,Steam,,413,,,,"","",,"",,,,"",,2024-08-30,"Steam Store",,,,,,"Received Closed Beta Access invite from Eelavan.",,,,,,,,2024-08-30T01:39:20.000Z,2026-09-02T15:05:03.000Z
+301298,"Deadlock",,,,Windows PC,,Played,Continuous,Owned,Free-to-play,,Digital,Steam,,416,,,,"","",,"",,,,"",,2024-08-30,"Steam Store",,,,,,"Received Closed Beta Access invite from Eelavan.",,,,,,,,2024-08-30T01:39:20.000Z,2026-12-03T00:24:30.000Z
 2963,"Dota 2",2013-07-09,,,Windows PC,,Played,Continuous,Owned,,,Digital,Steam,,3563,,,,,,,,,,,,,,,,,,,,,8,9,7,,7,7,,2024-08-30T01:39:20.000Z,2024-08-30T01:39:20.000Z
 134709,"Grand Theft Auto V",2022-04-12,,,PlayStation 5,,Unplayed,Not Started,Owned,,,Digital,PSN,,0,,,,,,,,No,,,,,,,,,,,,,,,,,,,,2024-08-30T02:01:28.000Z,2024-12-19T10:38:11.000Z
 19565,"Marvel's Spider-Man",2018-09-07,,,PlayStation 4,,Played,Beaten,Owned,,,Physical,,,2666,,,,"","","false","Ayaan",Yes,,,"",,,,,,,,,"",8,8,7,8,8,9,,2024-08-30T02:01:28.000Z,2026-07-29T22:21:30.000Z
@@ -193,7 +193,7 @@ IGDB ID,Game name,Game release date,IGDB Edition ID,Game Edition name,Platform,T
 6710,"Street Fighter III: 3rd Strike",1999-05-12,,,,Bundled Game,,Continuous,,,,,,,,,,,,,,,,,,,,,,,,,,,,9,9,10,6,9,9,,2024-08-30T02:11:57.000Z,2025-10-06T02:06:25.000Z
 6930,"Street Fighter",1987-08-30,,,,Bundled Game,,Not Started,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,2024-08-30T02:11:57.000Z,2025-10-06T02:06:25.000Z
 12860,"Super Street Fighter II: The New Challengers",1993-09-10,,,,Bundled Game,,Continuous,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,2024-08-30T02:11:57.000Z,2025-10-06T02:06:25.000Z
-20878,"Street Fighter II' Turbo: Hyper Fighting",1992-12-10,,,,Bundled Game,,Continuous,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,2024-08-30T02:11:57.000Z,2025-10-06T02:06:25.000Z
+20878,"Street Fighter II Turbo: Hyper Fighting",1992-12-10,,,,Bundled Game,,Continuous,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,2024-08-30T02:11:57.000Z,2025-10-06T02:06:25.000Z
 39496,"Street Fighter II: Champion Edition",1992-03-18,,,,Bundled Game,,Continuous,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,2024-08-30T02:11:57.000Z,2025-10-06T02:06:25.000Z
 6359,"Team Fortress Classic",1999-04-07,,,Windows PC,,Unplayed,Not Started,Owned,,,Digital,Steam,,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,2024-08-30T02:11:57.000Z,2024-08-30T02:11:57.000Z
 244,"The Bureau: XCOM Declassified",2013-08-06,,,Windows PC,,Unplayed,Not Started,Owned,,,Digital,Steam,,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,2024-08-30T02:11:57.000Z,2024-08-30T02:11:57.000Z
@@ -226,12 +226,12 @@ IGDB ID,Game name,Game release date,IGDB Edition ID,Game Edition name,Platform,T
 163266,"Tekken 7: Cave of Enlightenment",2020-03-24,,,,DLC / Expansion,,Continuous,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,2024-08-30T19:50:32.000Z,2026-08-19T08:54:34.000Z
 214417,"The Finals",2023-12-07,,,Windows PC,,Unplayed,Not Started,Owned,Free-to-play,,Digital,Steam,,0,,,,"","",,"",,,,"",,2023-12-10,"Steam Store",,,,,,"",,,,,,,,2024-08-30T02:11:57.000Z,2026-08-19T09:37:58.000Z
 3212,"The Sims 4",2014-09-02,,,Windows PC,,Unplayed,Not Started,Owned,Free-to-play,,Digital,Steam,,0,,,,"","",,"",No,,,"",,2024-08-22,"Steam Store",,,,,,"",7,8,7,,7,7,,2024-08-30T02:11:57.000Z,2026-08-19T09:45:16.000Z
-217590,"Tekken 8",2024-01-26,262609,"Tekken 8: Deluxe Edition",Windows PC,,Played,Continuous,Owned,Purchase,,Digital,Steam,,24722,,,day,"https://wank.wavu.wiki/player/53DDN3qqYL4j
-https://ewgf.gg/player/53DDN3qqYL4j","",,"",No,,,"",5899,2023-09-20,"CDKeys",399,,,,,"",8,9,10,8,10,6,,2024-08-30T02:11:57.000Z,2026-10-28T00:43:49.000Z
-296675,"Tekken 8: Eddy Gordo",2024-04-04,,,,DLC / Expansion,,Continuous,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,2024-08-30T19:51:15.000Z,2026-09-23T10:42:32.000Z
-310478,"Tekken 8: Lidia Sobieska",2024-07-25,,,,DLC / Expansion,,Continuous,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,2024-08-30T19:51:15.000Z,2026-09-23T10:42:32.000Z
-310523,"Tekken 8: Heihachi Mishima",2024-10-03,,,,DLC / Expansion,,Continuous,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,2024-08-30T19:51:15.000Z,2026-09-23T10:42:32.000Z
-325597,"Tekken 8: Clive Rosfield",2024-12-19,,,,DLC / Expansion,,Continuous,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,2025-03-04T15:19:57.000Z,2026-09-23T10:42:32.000Z
+217590,"Tekken 8",2024-01-26,262609,"Tekken 8: Deluxe Edition",Windows PC,,Played,Continuous,Owned,Purchase,,Digital,Steam,,24746,,,day,"https://wank.wavu.wiki/player/53DDN3qqYL4j
+https://ewgf.gg/player/53DDN3qqYL4j","",,"",No,,,"",5899,2023-09-20,"CDKeys",399,,,,,"",8,9,10,8,10,6,,2024-08-30T02:11:57.000Z,2026-11-18T00:19:11.000Z
+296675,"Tekken 8: Eddy Gordo",2024-04-04,,,,DLC / Expansion,,Continuous,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,2024-08-30T19:51:15.000Z,2026-11-17T13:28:19.000Z
+310478,"Tekken 8: Lidia Sobieska",2024-07-25,,,,DLC / Expansion,,Continuous,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,2024-08-30T19:51:15.000Z,2026-11-17T13:28:19.000Z
+310523,"Tekken 8: Heihachi Mishima",2024-10-03,,,,DLC / Expansion,,Continuous,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,2024-08-30T19:51:15.000Z,2026-11-17T13:28:19.000Z
+325597,"Tekken 8: Clive Rosfield",2024-12-19,,,,DLC / Expansion,,Continuous,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,2025-03-04T15:19:57.000Z,2026-11-17T13:28:19.000Z
 891,"Team Fortress 2",2007-10-10,,,Windows PC,,Played,Continuous,Owned,,,Digital,Steam,,4608,,,,,,,,,,,,,,,,,,,,,8,8,8,,7,8,,2024-08-30T02:11:57.000Z,2024-08-30T02:11:57.000Z
 884,"Street Fighter IV",2008-07-18,,,Xbox 360,,Played,Beaten,Owned,,,Physical,,,0,,2010-03-12,day,"","",,"",,,,"",,,,,,,,,"",9,9,9,6,8,8,,2024-08-30T02:11:57.000Z,2025-09-12T12:51:36.000Z
 7471,"Transformers: Revenge of the Fallen",2009-06-23,,,Xbox 360,,Played,Beaten,Owned,,,Physical,,,0,,,,,,,,,,,,,,,,,,,,,7,7,6,6,7,8,,2024-08-30T02:11:57.000Z,2024-08-30T02:11:57.000Z
@@ -242,7 +242,7 @@ https://ewgf.gg/player/53DDN3qqYL4j","",,"",No,,,"",5899,2023-09-20,"CDKeys",399
 115,"League of Legends",2009-10-27,,,Windows PC,,Played,Continuous,Owned,Free-to-play,,Digital,,,1627,,,,"","",,"",No,,Europe (PAL),"",,2021-07-24,"Riot Games",,,,,,"",7,8,7,,6,7,,2024-08-30T11:01:53.000Z,2025-06-09T16:34:55.000Z
 114795,"Apex Legends",2019-02-04,,,Windows PC,,Played,Continuous,Owned,Free-to-play,,Digital,EA,,58,,,,"","",,"",No,,,"",,,,,,,,,"",6,7,5,,8,6,,2024-08-30T11:05:19.000Z,2025-06-09T16:40:21.000Z
 501,"Batman: Arkham City",2011-10-18,,,Windows PC,,Played,Beaten,Unlicensed,,,Digital,,,0,,,,,,,,No,,,,,,,,,,,,,8,8,7,8,8,8,,2024-08-30T11:07:40.000Z,2024-08-30T11:07:40.000Z
-18320,"Battlefield 1",2016-10-21,,,Windows PC,,Played,Continuous,Owned,,,Digital,EA,,11174,,,,,,,,No,,,,,,,,,,,,,9,10,10,7,10,9,,2024-08-30T11:08:56.000Z,2024-08-30T11:08:56.000Z
+18320,"Battlefield 1",2016-10-21,,,Windows PC,,Played,Continuous,Owned,,,Digital,EA,,11829,,,,"","",,"",No,,,"",,,,,,,,,"",9,10,10,7,10,9,,2024-08-30T11:08:56.000Z,2026-12-03T16:01:26.000Z
 343,"Battlefield 3",2011-10-25,,,Windows PC,,Played,Continuous,Owned,,,Digital,EA,,1380,,,,,,,,No,,,,,,,,,,,,,9,8,7,7,7,10,,2024-08-30T11:09:55.000Z,2024-08-30T11:09:55.000Z
 352,"Battlefield: Bad Company 2",2010-03-02,,,Windows PC,,Played,Continuous,Owned,,,Digital,,,,,,,,,,,No,,,,,,,,,,,,,9,9,6,7,7,8,,2024-08-30T11:10:33.000Z,2024-08-30T11:10:33.000Z
 4712,"Big Beach Sports",2008-06-24,,,Wii,,Played,Continuous,Owned,,,Physical,,,0,,,,,,,,,,Europe (PAL),,,,,,Good,Missing,Good,,,6,7,6,,6,7,,2024-08-30T11:11:29.000Z,2024-08-30T11:11:29.000Z
@@ -312,7 +312,7 @@ https://ewgf.gg/player/53DDN3qqYL4j","",,"",No,,,"",5899,2023-09-20,"CDKeys",399
 18100,"Pokémon Sun",2016-11-18,,,Nintendo 3DS,,Unplayed,Not Started,Owned,,,Physical,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,2024-08-30T16:22:22.000Z,2024-08-30T16:22:22.000Z
 2287,"Pokémon Y",2013-10-12,,,Nintendo 3DS,,Played,Beaten,Owned,,,Physical,,,0,,,,,,,,,,,,,,,,,,,,,8,9,7,7,7,8,,2024-08-30T16:22:56.000Z,2024-08-30T16:22:56.000Z
 6866,"Puyo Puyo Tetris",2014-02-06,,,Nintendo Switch,,Played,Continuous,Owned,,,Digital,Nintendo eShop,,0,,,,,,,,No,,,,,,,,,,,,,7,7,8,,7,7,,2024-08-30T16:23:31.000Z,2024-08-30T16:23:31.000Z
-17269,"Roblox",2006-09-01,,,Windows PC,,Played,Continuous,Owned,,,Digital,,,5981,,,,"","",,"",No,,,"",,,,,,,,,"",6,6,4,,5,5,Played on Steam Deck,2024-08-30T16:24:19.000Z,2026-11-03T02:20:01.000Z
+17269,"Roblox",2006-09-01,,,Windows PC,,Played,Continuous,Owned,,,Digital,,,6042,,,,"","",,"",No,,,"",,,,,,,,,"",6,6,4,,5,5,Played on Steam Deck,2024-08-30T16:24:19.000Z,2026-11-24T01:22:25.000Z
 26774,"Snipperclips: Cut It Out, Together!",2017-03-03,,,Nintendo Switch,,Played,Unfinished,Owned,,,Digital,Nintendo eShop,,0,,,,,,,,No,,,,,,,,,,,,,,,,,,,,2024-08-30T16:24:46.000Z,2024-08-30T16:24:46.000Z
 2267,"Sonic Colors",2010-11-11,,,Wii,,Played,Beaten,Formerly Owned,,,Digital,,,,,,,,,,,No,,,,,,,,,,,,,8,7,8,6,7,8,,2024-08-30T16:26:19.000Z,2024-12-19T10:56:53.000Z
 74701,"Star Wars Jedi: Fallen Order",2019-11-15,,,Windows PC,,Played,Beaten,Owned,,,Digital,EA,,,,,,,,,,No,,,,,,,,,,,,,8,8,8,8,8,8,,2024-08-30T16:27:33.000Z,2024-09-06T11:23:26.000Z
@@ -332,7 +332,7 @@ https://ewgf.gg/player/53DDN3qqYL4j","",,"",No,,,"",5899,2023-09-20,"CDKeys",399
 1075,"Super Mario Sunshine",2002-07-19,,,Nintendo GameCube,,Played,Beaten,Formerly Owned,,,Physical,,,0,,,,,,,,No,,,,,,,,,,,,,9,9,7,8,7,8,,2024-08-30T19:09:43.000Z,2024-08-30T19:09:43.000Z
 1070,"Super Mario World",1990-11-21,,,Super Nintendo Entertainment System,,Played,Beaten,Borrowed,,,Physical,,,0,,,,,,,,No,,,,,,,,,,,,,8,8,8,6,8,8,,2024-08-30T19:10:25.000Z,2024-08-30T19:10:25.000Z
 1628,"Super Smash Bros. Brawl",2008-01-31,,,Wii,,Played,Continuous,Formerly Owned,,,Digital,,,0,,,,,,,,No,,,,,,,,,,,,,8,8,9,7,8,8,,2024-08-30T19:10:59.000Z,2024-08-30T19:10:59.000Z
-90101,"Super Smash Bros. Ultimate",2018-12-07,,,Nintendo Switch,,Played,Continuous,Unlicensed,,,Digital,,,10194,,,,"","",,"",No,,,"",,,,,,,,,"",9,9,10,5,8,8,Played on Steam Deck,2024-08-30T19:12:49.000Z,2026-09-02T01:53:12.000Z
+90101,"Super Smash Bros. Ultimate",2018-12-07,,,Nintendo Switch,,Played,Continuous,Unlicensed,,,Digital,,,10256,,,,"","",,"",No,,,"",,,,,,,,,"",9,9,10,5,8,8,Played on Steam Deck,2024-08-30T19:12:49.000Z,2026-11-16T23:53:16.000Z
 136383,"Super Smash Bros. Ultimate - Piranha Plant",2019-02-01,,,,DLC / Expansion,,Continuous,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,2024-08-30T19:12:49.000Z,2026-08-29T21:45:25.000Z
 129489,"Super Smash Bros. Ultimate: Challenger Pack 1",2019-04-17,,,,DLC / Expansion,,Continuous,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,2024-08-30T19:12:49.000Z,2026-08-29T21:45:25.000Z
 129491,"Super Smash Bros. Ultimate: Challenger Pack 2",2019-07-30,,,,DLC / Expansion,,Continuous,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,2024-08-30T19:12:49.000Z,2026-08-29T21:45:25.000Z
@@ -383,7 +383,7 @@ https://ewgf.gg/player/53DDN3qqYL4j","",,"",No,,,"",5899,2023-09-20,"CDKeys",399
 112586,"Star Wars Battlefront II: Battle of Geonosis",2018-11-28,,,,DLC / Expansion,,Completed,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,2024-08-30T19:31:01.000Z,2026-04-02T00:44:17.000Z
 138124,"Star Wars Battlefront II: Resurrection",2017-12-13,,,,DLC / Expansion,,Completed,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,2024-08-30T19:31:01.000Z,2026-04-02T00:44:17.000Z
 121369,"Under Night In-Birth Exe:Late[cl-r]",2020-02-20,,,Windows PC,,Played,Continuous,Unlicensed,,,Digital,,,102,,,,,,,,No,,,,,,,,,,,,,8,8,9,7,7,9,,2024-08-30T19:32:47.000Z,2024-08-30T19:32:47.000Z
-1441,"Fire Emblem: Path of Radiance",2005-04-20,,,Nintendo GameCube,,Playing,Unfinished,Unlicensed,,,Digital,Retro Achievement,,0,,,,"Playing on Steam Deck","",,"",No,,Europe (PAL),"",,,,,,,,,"",,,,,,,Played on Steam Deck,2024-08-30T19:34:12.000Z,2026-05-01T19:14:47.000Z
+1441,"Fire Emblem: Path of Radiance",2005-04-20,,,Nintendo GameCube,,Playing,Unfinished,Unlicensed,,,Digital,Retro Achievement,,0,,,,"Playing on Steam Deck","",,"",No,,Europe (PAL),"",,,,,,,,,"",,,,,,,Played on Steam Deck,2024-08-30T19:34:12.000Z,2026-12-03T02:31:59.000Z
 11198,"Rocket League",2015-07-06,,,Windows PC,,Played,Continuous,Owned,Free,,Digital,Epic Games,,28340,,,,"https://rocketleague.tracker.network/rocket-league/profile/epic/Meil00run/overview","",,"",No,,,"",,2020-09-23,"Epic Games Store",,,,,,"",8,9,7,,7,7,Played on Steam Deck,2024-08-30T19:41:39.000Z,2026-04-18T19:54:29.000Z
 3212,"The Sims 4",2014-09-02,,,Windows PC,,Played,Continuous,Owned,,,Digital,EA,,8853,,,,"","",,"",No,,,"",,,,,,,,,"",7,8,7,,7,7,,2024-08-30T19:46:53.000Z,2026-08-19T09:45:16.000Z
 246619,"The Sims 4: Basement Treasures Kit",2023-04-20,,,,DLC / Expansion,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,2024-08-30T19:46:53.000Z,2026-08-19T09:45:16.000Z
@@ -489,7 +489,7 @@ https://ewgf.gg/player/53DDN3qqYL4j","",,"",No,,,"",5899,2023-09-20,"CDKeys",399
 6710,"Street Fighter III: 3rd Strike",1999-05-12,,,,Bundled Game,,Dropped,,,,,,,,,,,,,,,,,,,,,,,,,,,,9,9,10,6,9,9,,2024-09-06T11:16:26.000Z,2025-10-06T02:06:25.000Z
 6930,"Street Fighter",1987-08-30,,,,Bundled Game,,Not Started,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,2024-09-06T11:16:26.000Z,2025-10-06T02:06:25.000Z
 12860,"Super Street Fighter II: The New Challengers",1993-09-10,,,,Bundled Game,,Not Started,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,2024-09-06T11:16:26.000Z,2025-10-06T02:06:25.000Z
-20878,"Street Fighter II' Turbo: Hyper Fighting",1992-12-10,,,,Bundled Game,,Not Started,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,2024-09-06T11:16:26.000Z,2025-10-06T02:06:25.000Z
+20878,"Street Fighter II Turbo: Hyper Fighting",1992-12-10,,,,Bundled Game,,Not Started,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,2024-09-06T11:16:26.000Z,2025-10-06T02:06:25.000Z
 39496,"Street Fighter II: Champion Edition",1992-03-18,,,,Bundled Game,,Dropped,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,2024-09-06T11:16:26.000Z,2025-10-06T02:06:25.000Z
 122238,"Xenoblade Chronicles: Definitive Edition",2020-05-29,,,Nintendo Switch,,Played,Unfinished,Unlicensed,,,Digital,,,0,,,,"","",,"",No,,,"",,,,,,,,,"",,,,,,,Played on Steam Deck,2024-09-06T11:25:32.000Z,2025-10-06T02:06:42.000Z
 134328,"Xenoblade Chronicles: Future Connected",2020-05-29,,,,DLC / Expansion,,Not Started,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,2024-09-06T11:25:32.000Z,2025-10-06T02:06:42.000Z
@@ -528,7 +528,7 @@ https://ewgf.gg/player/53DDN3qqYL4j","",,"",No,,,"",5899,2023-09-20,"CDKeys",399
 221286,"Phoenix Wright: Ace Attorney - Justice For All",2013-05-30,,,,Bundled Game,,Not Started,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,2024-12-01T08:07:23.000Z,2026-08-19T09:50:20.000Z
 221287,"Phoenix Wright: Ace Attorney - Trials and Tribulations",2013-05-30,,,,Bundled Game,,Not Started,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,2024-12-01T08:07:23.000Z,2026-08-19T09:50:20.000Z
 306148,"Super Mario Party Jamboree",2024-10-17,,,Nintendo Switch,,Played,Continuous,Unlicensed,,,Digital,,,0,,,,"","",,"",No,,,"",,,,,,,,,"",8,8,9,,8,8,Played on Steam Deck,2024-12-01T08:12:56.000Z,2025-10-06T02:04:15.000Z
-294041,"Marvel Rivals",2024-12-06,,,Windows PC,,Playing,Continuous,Owned,Free-to-play,,Digital,Steam,,21020,,,,"https://tracker.gg/marvel-rivals/profile/ign/Meiloorun_/overview","",,"",No,,,"",,2024-12-06,"Steam Store",178,,,,,"",9,9,6,6,10,8,,2024-12-04T09:24:48.000Z,2026-10-07T08:24:38.000Z
+294041,"Marvel Rivals",2024-12-06,,,Windows PC,,Playing,Continuous,Owned,Free-to-play,,Digital,Steam,,21131,,,,"https://tracker.gg/marvel-rivals/profile/ign/Meiloorun_/overview","",,"",No,,,"",,2024-12-06,"Steam Store",178,,,,,"",9,9,6,6,10,8,,2024-12-04T09:24:48.000Z,2026-11-30T01:59:17.000Z
 201156,"Star Wars Jedi: Survivor",2023-04-28,,,Windows PC,,Unplayed,Not Started,Owned,Purchase,,Digital,Steam,,0,,,,"","",,"",,,,"",1499,2024-12-04,"Steam Store",,,,,,"",,,,,,,,2024-12-05T15:47:14.000Z,2026-08-19T09:03:31.000Z
 9602,"Super Smash Bros. for Wii U",2014-11-21,,,Wii U,,Played,Continuous,Owned,,,Physical,,,0,,,,,,,,,,,,,,,,,,,,,7,7,9,5,8,6,,2024-12-12T15:31:27.000Z,2024-12-12T15:31:27.000Z
 20744,"Ōkami HD",2012-10-30,,,Windows PC,,Unplayed,Not Started,Owned,Purchase,,Digital,Steam,,0,,,,"","",,"",,,,"",374,2024-12-13,"Steam Store",,,,,,"",,,,,,,,2024-12-15T13:23:21.000Z,2026-08-19T09:04:17.000Z
@@ -626,7 +626,7 @@ https://ewgf.gg/player/53DDN3qqYL4j","",,"",No,,,"",5899,2023-09-20,"CDKeys",399
 144022,"Sifu",2022-02-08,,,Windows PC,,Unplayed,Not Started,Owned,Free,,Digital,Epic Games,,0,,,,"","",,"",,,Europe (PAL),"",,2024-12-31,"Epic Games Store",,,,,,"",,,,,,,,2025-06-27T15:39:14.000Z,2025-09-19T02:07:36.000Z
 7329,"Dead Island 2",2023-04-21,,,Windows PC,,Unplayed,Not Started,Owned,Free,,Digital,Epic Games,,0,,,,"",,,,,,Europe (PAL),,,2025-05-17,"Epic Games Store",,,,,,,,,,,,,,2025-06-27T15:39:45.000Z,2025-06-27T15:39:45.000Z
 79995,"Sable",2021-09-23,,,Windows PC,,Unplayed,Not Started,Owned,Free,,Digital,Epic Games,,0,,,,"",,,,,,Europe (PAL),,,2025-06-27,"Epic Games Store",,,,,,,,,,,,,,2025-06-27T15:40:03.000Z,2025-06-27T15:40:03.000Z
-149980,"Dragon Quest III HD-2D Remake",2024-11-14,,,Windows PC,,Playing,Unfinished,Owned,Purchase,,Digital,Steam,,4752,,,,"","",,"",,,,"",3749,2025-07-05,"Steam Store",,,,,,"",,,,,,,,2025-07-06T04:36:29.000Z,2026-11-12T00:38:19.000Z
+149980,"Dragon Quest III HD-2D Remake",2024-11-14,,,Windows PC,,Played,Beaten,Owned,Purchase,,Digital,Steam,,5310,,2026-11-22,day,"","",,"",,,,"",3749,2025-07-05,"Steam Store",,,,,,"",8,8,9,7,10,10,,2025-07-06T04:36:29.000Z,2026-11-24T01:18:17.000Z
 6656,"Ultra Street Fighter IV",2014-04-18,,,Windows PC,,Played,Continuous,Owned,Purchase,,Digital,Steam,,986,,,,"","",,"",,,,"",134,2025-07-07,"Instant Gaming",,,,,,"",9,10,9,6,9,9,,2025-07-08T08:00:12.000Z,2026-10-14T23:18:26.000Z
 77175,"Street Fighter 30th Anniversary Collection",2018-05-29,,,Windows PC,,Played,Unfinished,Owned,Purchase,,Digital,Steam,,151,,,,"","",,"",,,Europe (PAL),"",179,2025-07-07,"CDKeys",,,,,,"",,,,,,,Played on Steam Deck,2025-07-08T08:06:22.000Z,2026-05-18T08:39:53.000Z
 3186,"Street Fighter II",1991-02-01,,,,Bundled Game,,Not Started,,,,,,,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,2025-07-08T08:06:22.000Z,2026-03-22T23:21:37.000Z
@@ -639,11 +639,11 @@ https://ewgf.gg/player/53DDN3qqYL4j","",,"",No,,,"",5899,2023-09-20,"CDKeys",399
 6710,"Street Fighter III: 3rd Strike",1999-05-12,,,,Bundled Game,,Beaten,,,,,,,108,,2025-07-13,day,,,,,,,,,,,,,,,,,,9,9,10,6,9,9,,2025-07-08T08:06:22.000Z,2026-03-22T23:21:37.000Z
 6930,"Street Fighter",1987-08-30,,,,Bundled Game,,Not Started,,,,,,,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,2025-07-08T08:06:22.000Z,2026-03-22T23:21:37.000Z
 12860,"Super Street Fighter II: The New Challengers",1993-09-10,,,,Bundled Game,,Not Started,,,,,,,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,2025-07-08T08:06:22.000Z,2026-03-22T23:21:37.000Z
-20878,"Street Fighter II' Turbo: Hyper Fighting",1992-12-10,,,,Bundled Game,,Not Started,,,,,,,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,2025-07-08T08:06:22.000Z,2026-03-22T23:21:37.000Z
+20878,"Street Fighter II Turbo: Hyper Fighting",1992-12-10,,,,Bundled Game,,Not Started,,,,,,,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,2025-07-08T08:06:22.000Z,2026-03-22T23:21:37.000Z
 39496,"Street Fighter II: Champion Edition",1992-03-18,,,,Bundled Game,,Not Started,,,,,,,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,2025-07-08T08:06:22.000Z,2026-03-22T23:21:37.000Z
 127165,"The Outlast Trials",2024-03-05,,,Windows PC,,Played,Continuous,Owned,Purchase,,Digital,Steam,,282,,,,"","",,"",,,,"",1654,2025-09-04,"Instant Gaming",,,,,,"",,,,,,,,2025-09-05T07:58:39.000Z,2026-05-21T08:47:09.000Z
 314178,"Dragon Ball Gekishin Squadra",2025-09-09,,,Windows PC,,Played,Continuous,Owned,,,Digital,Steam,,287,,,,"","",,"",,,,"",,,,,,,,,"",5,5,5,,7,8,,2025-10-06T23:49:38.000Z,2025-11-06T20:01:16.000Z
-317407,"Battlefield 6",2025-10-10,,,Windows PC,,Playing,Unfinished,Owned,Purchase,,Digital,Steam,,1583,,,,"","",,"",,,,"",5999,2025-10-11,"Steam Store",,,,,,"",,,,,,,,2025-10-12T13:57:09.000Z,2026-10-18T23:15:08.000Z
+317407,"Battlefield 6",2025-10-10,,,Windows PC,,Playing,Unfinished,Owned,Purchase,,Digital,Steam,,1632,,,,"","",,"",,,,"",5999,2025-10-11,"Steam Store",,,,,,"",,,,,,,,2025-10-12T13:57:09.000Z,2026-12-03T02:23:42.000Z
 126460,"2XKO",2026-01-20,,,Windows PC,,Unplayed,Not Started,Owned,Free-to-play,,Digital,,,0,,,,"",,,,,,Europe (PAL),,,2025-09-09,"Riot Games",,,,,,"Invited to Closed Beta by Riot Games",,,,,,,,2025-10-17T10:34:30.000Z,2025-10-17T10:34:30.000Z
 308698,"EA Sports FC 25",2024-09-27,,,PlayStation 4,,Played,Continuous,Owned,,,Digital,PSN,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,2025-11-06T20:12:12.000Z,2025-11-06T20:12:12.000Z
 325609,"Dispatch",2025-10-22,,,Windows PC,,Played,Beaten,Owned,Purchase,,Digital,Steam,,660,,2025-11-15,day,"","",,"",,,,"",2499,2025-11-12,"Steam Store",,,,,,"",9,7,8,10,10,10,Played on Steam Deck,2025-11-13T09:11:28.000Z,2025-11-16T00:42:47.000Z
@@ -703,11 +703,14 @@ https://ewgf.gg/player/53DDN3qqYL4j","",,"",No,,,"",5899,2023-09-20,"CDKeys",399
 1122,"Call of Duty: Black Ops II",2012-11-12,,,PlayStation 3,,Played,Continuous,Formerly Owned,,,Physical,,,0,,,,"","","false","",No,,,"",,2013-06-20,,,,,,,"",8,9,8,8,9,8,,2026-06-05T12:19:16.000Z,2026-06-05T12:24:39.000Z
 353848,"EA Sports FC 26",2025-09-26,,,Windows PC,,Playing,Continuous,Owned,Purchase,,Digital,Steam,,264,,,,"","",,"",,,,"",1199,2026-07-06,"Steam Store",,,,,,"",,,,,,,,2026-07-08T19:37:31.000Z,2026-08-09T00:16:40.000Z
 4964,"Kung Fu Panda",2008-06-03,,,PlayStation 3,,Played,Beaten,Formerly Owned,,,Physical,,,0,,2012-08-03,day,"","","false","",No,,Europe (PAL),,,,,,,,,,,,,,,,,,2026-08-03T08:14:40.000Z,2026-08-03T08:14:40.000Z
-347132,"Marvel Tokon: Fighting Souls",2026-08-06,,,PlayStation 5,,Played,Continuous,Other,,,Digital,PSN,,,,,,"","","false","",No,,,"",,,,,,,,,"Only owned on Steam, however due to being linked to PSN, it shows that I have a PlayStation Copy",,,,,,,,2026-08-07T01:18:33.000Z,2026-11-04T20:43:16.000Z
-347132,"Marvel Tokon: Fighting Souls",2026-08-06,,,Windows PC,,Playing,Unfinished,Owned,Purchase,,Digital,Steam,,1760,,,,"","",,"",,,,"",4299,2026-08-02,"Loaded",,,,,,"",,,,,,,,2026-08-07T01:18:33.000Z,2026-11-05T00:26:57.000Z
+347132,"Marvel Tokon: Fighting Souls",2026-08-06,,,PlayStation 5,,Played,Continuous,Other,,,Digital,PSN,,,,,,"","","false","",No,,,"",,,,,,,,,"Only owned on Steam, however due to being linked to PSN, it shows that I have a PlayStation Copy",8,8,7,8,10,9,,2026-08-07T01:18:33.000Z,2026-11-19T00:03:21.000Z
+347132,"Marvel Tokon: Fighting Souls",2026-08-06,,,Windows PC,,Played,Beaten,Owned,Purchase,,Digital,Steam,,2010,,2026-11-19,day,"","",,"",,,,"",4299,2026-08-02,"Loaded",,,,,,"",8,8,7,8,10,9,,2026-08-07T01:18:33.000Z,2026-11-19T00:23:47.000Z
 307223,"The Choicer Voicer",2024-06-29,,,Windows PC,,Unplayed,Not Started,Owned,Purchase,,Digital,Itch.io,,0,,,,"",,,,,,,,457,2026-08-19,"itch.io",,,,,,,,,,,,,,2026-08-19T14:59:39.000Z,2026-08-19T14:59:39.000Z
 307765,"Bleach: Rebirth of Souls",2025-03-21,336780,"Bleach: Rebirth of Souls - Ultimate Edition",Windows PC,,Unplayed,Not Started,Owned,Purchase,,Digital,Steam,,0,,,,"","",,"",,,,"",2599,2026-09-04,"Loaded",,,,,,"",,,,,,,,2026-09-06T14:53:32.000Z,2026-09-06T14:54:13.000Z
 333568,"Pokémon Champions",2026-04-08,,,Nintendo Switch 2,,Playing,Continuous,Owned,,,Digital,Nintendo eShop,,115,,,,"","",,"",,,,"",,,,,,,,,"",,,,,,,,2026-09-09T01:30:18.000Z,2026-09-16T10:55:48.000Z
-104967,"Valheim",2026-09-09,,,Windows PC,,Playing,Unfinished,Owned,Purchase,,Digital,Steam,,938,,,,"","",,"",,,,"",1899,2026-09-22,"Loaded",,,,,,"",,,,,,,,2026-09-23T00:58:29.000Z,2026-11-15T00:20:54.000Z
+104967,"Valheim",2026-09-09,,,Windows PC,,Playing,Unfinished,Owned,Purchase,,Digital,Steam,,938,,,,"","",,"",,,,"",1899,2026-09-22,"Loaded",,,,,,"",,,,,,,,2026-09-23T00:58:29.000Z,2026-11-16T23:57:50.000Z
 1236,"Tekken 6",2009-10-27,,,Xbox 360,,Played,Continuous,Unlicensed,Free,,Digital,,,360,,,,"Native Online","","false","",No,,Europe (PAL),"",,2026-10-17,,,,,,,"",7,9,10,5,7,9,,2026-10-29T09:19:51.000Z,2026-11-02T03:18:57.000Z
-1238,"Tekken Tag Tournament 2",2012-09-11,,,Xbox 360,,Played,Continuous,Owned,Free,,Digital,,,321,,,,"Bluespark - https://elo.bluespark.site/player/34a5b8f3b7c9","",,"",,,Europe (PAL),"",,2026-10-28,,,,,,,"",8,10,8,,7,5,,2026-11-02T03:12:52.000Z,2026-11-03T12:31:36.000Z
+1238,"Tekken Tag Tournament 2",2012-09-11,,,Xbox 360,,Played,Continuous,Owned,Free,,Digital,,,370,,,,"Bluespark - https://elo.bluespark.site/player/34a5b8f3b7c9","",,"",,,Europe (PAL),"",,2026-10-28,,,,,,,"",8,10,8,,7,5,,2026-11-02T03:12:52.000Z,2026-11-16T23:56:37.000Z
+142,"Star Wars: Battlefront II",2005-10-31,,,Windows PC,,Played,Continuous,Shared,,,Digital,Steam,,6372,,,,"","","false","",No,,,,,,,,,,,,,8,8,8,7,8,7,,2026-11-22T22:04:03.000Z,2026-11-22T22:04:03.000Z
+250618,"Phantom Blade Zero",2026-10-29,,,Windows PC,,Playing,Unfinished,Owned,Purchase,,Digital,Steam,,426,,,,"","",,"",,,,"",3699,2026-11-22,"Loaded",,,,,,"",,,,,,,,2026-11-23T11:37:15.000Z,2026-12-03T02:21:20.000Z
+18320,"Battlefield 1",2016-10-21,,,Windows PC,,Played,Continuous,Owned,Purchase,,Digital,Steam,,0,,,,"","",,"",,,,"",174,2026-11-28,"Steam Store",,,,,,"",9,10,10,7,10,9,,2026-11-29T05:06:40.000Z,2026-12-03T16:01:26.000Z
