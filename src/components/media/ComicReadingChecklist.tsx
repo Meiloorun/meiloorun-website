@@ -1,5 +1,6 @@
 import { useEffect, useId, useState } from 'react';
 import { marvelSource, type ReadingPage, type ReadingSummary } from '../../lib/comicReadingTypes';
+import { comicWikiSearchUrl } from '../../lib/comicWiki';
 import styles from './ComicReadingChecklist.module.css';
 
 const emptySummary: ReadingSummary = { total: 0, read: 0, chapters: [] };
@@ -91,15 +92,20 @@ export default function ComicReadingChecklist({ initialSummary, canEdit: initial
       {error && <div role="alert" className={styles.error}>{error} <button type="button" onClick={() => setRevision(value => value + 1)}>Retry loading</button></div>}
       <p role="status" className={styles.status}>{loading ? 'Loading issues…' : saving ? 'Saving progress…' : summary.total ? `${data?.total.toLocaleString() ?? summary.total.toLocaleString()} issues in this view.` : 'No issues have been added yet.'}</p>
       <ol className={styles.issues} aria-busy={loading || saving}>
-        {data?.issues.map(issue => <li key={issue.id} className={styles.issue} data-read={issue.isRead}>
-          <label>
-            <input type="checkbox" checked={issue.isRead} disabled={!canEdit || saving || loading} onChange={event => void markRead(issue.id, event.target.checked)} />
-            <span className={styles.position}>{String(issue.position).padStart(4, '0')}</span>
-            <span className={styles.issueTitle}>{issue.title}{issue.year && <small> ({issue.year})</small>}</span>
-            <span className={styles.readLabel}>{issue.isRead ? 'Read' : 'Unread'}</span>
-          </label>
-          {issue.readerUrl && <a href={issue.readerUrl} target="_blank" rel="noreferrer" aria-label={`Read ${issue.title} on Marvel`}>Read ↗</a>}
-        </li>)}
+        {data?.issues.map(issue => (
+          <li key={issue.id} className={styles.issue} data-read={issue.isRead}>
+            <label>
+              <input type="checkbox" checked={issue.isRead} disabled={!canEdit || saving || loading} onChange={event => void markRead(issue.id, event.target.checked)} />
+              <span className={styles.position}>{String(issue.position).padStart(4, '0')}</span>
+              <span className={styles.issueTitle}>{issue.title}{issue.year && <small> ({issue.year})</small>}</span>
+              <span className={styles.readLabel}>{issue.isRead ? 'Read' : 'Unread'}</span>
+            </label>
+            <a href={comicWikiSearchUrl(issue.title, issue.year)} target="_blank" rel="noreferrer"
+              aria-label={`Search Marvel Wiki for ${issue.title}${issue.year ? ` (${issue.year})` : ''}`}>
+              Search wiki ↗
+            </a>
+          </li>
+        ))}
       </ol>
       {!loading && data && data.total === 0 && summary.total > 0 && <p>No issues match these filters.</p>}
       {data && data.total > data.pageSize && <nav className={styles.pagination} aria-label="Reading-list pages">
