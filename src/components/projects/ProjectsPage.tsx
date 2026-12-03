@@ -114,13 +114,15 @@ export default function ProjectsPage() {
           <Project
             title="YRG Tierlist"
             number="06"
-            status="In Development"
+            status="Completed"
             description="This is a lil site I made for putting YRG members on a tierlist, using their twitch and twitter accounts."
             image={{ src: '/images/yrg.jpg', alt: 'YRG Tierlist.', width: 600, height: 700 }}
             tags={['Svelte', 'TypeScript', 'Tailwind CSS', 'PostgreSQL', 'Railway']}
             links={[
               { label: 'Open the Site', href: 'https://yrgtierlist.meiloorun.gg/' },
-              { label: 'Source', href: 'https://github.com/Meiloorun/yrg-tierlist/' }
+              { label: 'Source', href: 'https://github.com/Meiloorun/yrg-tierlist/' },
+              { label: 'Twitter Post', href: 'https://x.com/Meil00run/status/2127857803574366507'},
+              { label: 'YourRAGE Stream Segment', href:'https://www.youtube.com/live/aCsHyqPWgCE?t=4015'}
             ]}
           >
             <p className={styles.projectNote}>Shoutouts to YRG</p>
