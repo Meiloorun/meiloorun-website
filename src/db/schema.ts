@@ -1,5 +1,5 @@
 import { sql } from 'drizzle-orm';
-import { boolean, check, index, integer, jsonb, pgTable, text, timestamp } from 'drizzle-orm/pg-core';
+import { boolean, check, index, integer, jsonb, pgTable, primaryKey, text, timestamp } from 'drizzle-orm/pg-core';
 
 /** A single row for owner-managed site settings, independent of cached API data. */
 export const siteSettings = pgTable('site_settings', {
@@ -29,10 +29,32 @@ export const comicIssues = pgTable('comic_issues', {
   position: integer('position').notNull(),
   sourceUrl: text('source_url').notNull(),
   readerUrl: text('reader_url'),
+  description: text('description'),
+  readingNote: text('reading_note'),
   isRead: boolean('is_read').default(false).notNull(),
   readAt: timestamp('read_at', { withTimezone: true }),
   active: boolean('active').default(true).notNull(),
 }, table => [index('comic_issues_order_idx').on(table.active, table.chapterOrder, table.position)]);
+
+export const comicEvents = pgTable('comic_events', {
+  id: text('id').primaryKey(),
+  title: text('title').notNull(),
+  characters: text('characters'),
+  description: text('description'),
+  sourceUrl: text('source_url').notNull(),
+  imageUrl: text('image_url'),
+  chapter: text('chapter').notNull(),
+  position: integer('position').notNull(),
+});
+
+export const comicEventIssues = pgTable('comic_event_issues', {
+  eventId: text('event_id').notNull().references(() => comicEvents.id, { onDelete: 'cascade' }),
+  issueId: text('issue_id').notNull().references(() => comicIssues.id, { onDelete: 'cascade' }),
+  position: integer('position').notNull(),
+}, table => [
+  primaryKey({ columns: [table.eventId, table.issueId] }),
+  index('comic_event_issues_issue_idx').on(table.issueId),
+]);
 
 /** One fixed administrator; these rows represent browser sessions, not users. */
 export const adminSessions = pgTable('admin_sessions', {
