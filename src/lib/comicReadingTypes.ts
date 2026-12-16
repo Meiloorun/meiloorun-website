@@ -14,6 +14,12 @@ export type ComicIssue = {
 };
 export type ReadingChapter = { id: string; title: string; total: number; read: number; sourceUrl: string };
 export type ReadingSummary = { total: number; read: number; chapters: ReadingChapter[] };
+export type ComicEvent = {
+  id: string; title: string; characters: string | null; description: string | null;
+  sourceUrl: string; imageUrl: string | null; chapter: string; position: number;
+  total: number; read: number; issues: ComicIssue[];
+};
 export type ReadingPage = {
-  summary: ReadingSummary; issues: ComicIssue[]; total: number; page: number; pageSize: number;
+  summary: ReadingSummary; issues: ComicIssue[]; events: ComicEvent[];
+  total: number; page: number; pageSize: number;
 };

@@ -21,7 +21,7 @@ test('comic migrations, read/unread changes, filters and pagination persist pers
   try {
     await migrate(db, { migrationsFolder: './drizzle' });
     const seeded = await readingSummary(db);
-    assert.equal(seeded.total, 19999, 'The catalogue includes both additional annotated issues');
+    assert.equal(seeded.total, 20020, 'The catalogue includes the missing event tie-ins');
     const { rows: [notes] } = await client.query(`
       SELECT count(description)::int AS descriptions, count(reading_note)::int AS instructions,
              count(DISTINCT position)::int AS positions FROM comic_issues
@@ -31,6 +31,31 @@ test('comic migrations, read/unread changes, filters and pagination persist pers
     const strange = firstPage.issues.find(row => row.id === 'strange-tales-110');
     assert.match(strange.readingNote, /#110-128/);
     assert.equal(strange.description, 'First appearance of Doctor Strange');
+    const { rows: [counts] } = await client.query(`
+      SELECT count(DISTINCT event_id)::int AS events, count(*)::int AS links,
+             count(DISTINCT issue_id)::int AS issues FROM comic_event_issues
+    `);
+    assert.deepEqual(counts, { events: 137, links: 4994, issues: 4980 });
+    const civilWar = new URLSearchParams({ q: 'Civil War', chapter: '/marvel/marvel-master-reading-order-part-8/' });
+    const card = (await readingPage(db, civilWar)).events.find(event => event.title === 'Civil War');
+    assert.equal(card.issues.length, 132);
+    assert.equal(card.issues[0].id, 'amazing-spider-man-529');
+    await markComicRead(db, 'civil-war-1', true, '2024-03-25');
+    civilWar.set('status', 'read');
+    const filtered = await readingPage(db, civilWar);
+    assert.equal(filtered.issues.length, 0);
+    assert.equal(filtered.events[0].read, 1);
+    assert.equal(filtered.events[0].total, 132);
+    assert.deepEqual(filtered.events[0].issues.map(issue => issue.readDate), ['2024-03-25']);
+    await markComicRead(db, 'civil-war-1', false);
+    await markComicRead(db, 'civil-war-the-initiative-1', true, '2024-03-26');
+    const shared = await readingPage(db, new URLSearchParams({ status: 'read' }));
+    assert.equal(shared.summary.read, 1, 'Shared issues count once in overall progress');
+    assert.deepEqual(shared.events.map(event => event.title).sort(), ['Civil War', 'The Initiative']);
+    assert.ok(shared.events.every(event => event.read === 1 && event.issues[0].readDate === '2024-03-26'));
+    await markComicRead(db, 'civil-war-the-initiative-1', false);
+    const crossover = await readingPage(db, new URLSearchParams({ q: '2099', chapter: '/marvel/marvel-master-reading-order-part-11/' }));
+    assert.equal(crossover.events.find(event => event.title === '2099').total, 14);
     const [firstIssue] = await db.select({ id: comicIssues.id }).from(comicIssues).limit(1);
     await markComicRead(db, firstIssue.id, true);
     await migrate(db, { migrationsFolder: './drizzle' });

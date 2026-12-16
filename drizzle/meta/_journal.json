@@ -43,6 +43,13 @@
       "when": 1797413618912,
       "tag": "0005_marvel_reading_notes",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1797415006363,
+      "tag": "0006_marvel_events",
+      "breakpoints": true
     }
   ]
 }

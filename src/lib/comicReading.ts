@@ -1,7 +1,7 @@
-import { and, asc, count, eq, ilike, sql } from 'drizzle-orm';
+import { and, asc, count, eq, ilike, inArray, notExists, or, sql } from 'drizzle-orm';
 import type { NodePgDatabase } from 'drizzle-orm/node-postgres';
 import { databaseConnection } from '../db/client.ts';
-import { comicIssues } from '../db/schema.ts';
+import { comicEvents, comicEventIssues as links, comicIssues } from '../db/schema.ts';
 import { setting } from './trackerRuntime.mjs';
 import type { ReadingPage, ReadingSummary } from './comicReadingTypes.ts';
 
@@ -31,17 +31,56 @@ export async function readingPage(db: NodePgDatabase, params: URLSearchParams): 
   const query = (params.get('q') || '').trim().slice(0, 150);
   const chapter = params.get('chapter');
   const status = params.get('status');
-  const where = and(eq(comicIssues.active, true), chapter ? eq(comicIssues.chapter, chapter) : undefined,
-    query ? ilike(comicIssues.title, `%${query.replace(/[\\%_]/g, '\\$&')}%`) : undefined,
+  const pattern = query ? `%${query.replace(/[\\%_]/g, '\\$&')}%` : undefined;
+  const matches = and(eq(comicIssues.active, true),
     status === 'read' || status === 'unread' ? eq(comicIssues.isRead, status === 'read') : undefined);
-  const [{ total }] = await db.select({ total: count() }).from(comicIssues).where(where);
+  const titleMatch = pattern ? ilike(comicIssues.title, pattern) : undefined;
+  const eventMatch = pattern ? or(titleMatch, ilike(comicEvents.title, pattern)) : undefined;
+
+  // Paginate top-level entries so an event never breaks across pages. A shared
+  // issue can also have a standalone appearance in a different chapter.
+  const membership = db.select({ id: links.issueId }).from(links)
+    .innerJoin(comicEvents, eq(comicEvents.id, links.eventId))
+    .where(and(eq(links.issueId, comicIssues.id), eq(comicEvents.chapter, comicIssues.chapter)));
+  const standalone = db.select({ id: comicIssues.id, position: comicIssues.position,
+    isEvent: sql<boolean>`false`.as('is_event') }).from(comicIssues)
+    .where(and(matches, titleMatch, chapter ? eq(comicIssues.chapter, chapter) : undefined, notExists(membership)));
+  const groups = db.select({ id: comicEvents.id, position: comicEvents.position,
+    isEvent: sql<boolean>`true`.as('is_event') }).from(comicEvents)
+    .innerJoin(links, eq(links.eventId, comicEvents.id))
+    .innerJoin(comicIssues, eq(comicIssues.id, links.issueId))
+    .where(and(matches, eventMatch, chapter ? eq(comicEvents.chapter, chapter) : undefined))
+    .groupBy(comicEvents.id);
+  const entries = standalone.unionAll(groups).as('entries');
+  const [{ total }] = await db.select({ total: count() }).from(entries);
   const boundedPage = Math.min(page, Math.max(1, Math.ceil(total / pageSize)));
-  const issues = await db.select({ id: comicIssues.id, title: comicIssues.title, year: comicIssues.year,
-    description: comicIssues.description, readingNote: comicIssues.readingNote, readDate,
-    chapter: comicIssues.chapter, position: comicIssues.position, readerUrl: comicIssues.readerUrl, isRead: comicIssues.isRead,
-  }).from(comicIssues).where(where).orderBy(asc(comicIssues.chapterOrder), asc(comicIssues.position))
+  const rows = await db.select().from(entries).orderBy(asc(entries.position), asc(entries.id))
     .limit(pageSize).offset((boundedPage - 1) * pageSize);
-  return { summary: await readingSummary(db), issues, total, page: boundedPage, pageSize };
+
+  const issueFields = { id: comicIssues.id, title: comicIssues.title, year: comicIssues.year,
+    description: comicIssues.description, readingNote: comicIssues.readingNote, readDate,
+    chapter: comicIssues.chapter, position: comicIssues.position, readerUrl: comicIssues.readerUrl, isRead: comicIssues.isRead };
+  const issueIds = rows.filter(row => !row.isEvent).map(row => row.id);
+  const eventIds = rows.filter(row => row.isEvent).map(row => row.id);
+  const issues = issueIds.length ? await db.select(issueFields).from(comicIssues)
+    .where(inArray(comicIssues.id, issueIds)).orderBy(asc(comicIssues.position)) : [];
+  const events: ReadingPage['events'] = [];
+  if (eventIds.length) {
+    const cards = await db.select().from(comicEvents).where(inArray(comicEvents.id, eventIds));
+    // Filters narrow the displayed issues, while progress always covers the whole event.
+    const members = await db.select({ eventId: links.eventId, issue: issueFields,
+      visible: sql<boolean>`${and(matches, eventMatch)}` }).from(links)
+      .innerJoin(comicIssues, eq(comicIssues.id, links.issueId))
+      .innerJoin(comicEvents, eq(comicEvents.id, links.eventId))
+      .where(and(inArray(links.eventId, eventIds), eq(comicIssues.active, true)))
+      .orderBy(asc(links.position));
+    for (const card of cards) {
+      const all = members.filter(member => member.eventId === card.id);
+      events.push({ ...card, total: all.length, read: all.filter(member => member.issue.isRead).length,
+        issues: all.filter(member => member.visible).map(member => member.issue) });
+    }
+  }
+  return { summary: await readingSummary(db), issues, events, total, page: boundedPage, pageSize };
 }
 
 export async function markComicRead(db: NodePgDatabase, id: string, isRead: boolean, selectedDate?: string) {
