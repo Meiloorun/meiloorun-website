@@ -29,6 +29,8 @@ export const comicIssues = pgTable('comic_issues', {
   position: integer('position').notNull(),
   sourceUrl: text('source_url').notNull(),
   readerUrl: text('reader_url'),
+  description: text('description'),
+  readingNote: text('reading_note'),
   isRead: boolean('is_read').default(false).notNull(),
   readAt: timestamp('read_at', { withTimezone: true }),
   active: boolean('active').default(true).notNull(),

@@ -34,6 +34,7 @@ export async function readingPage(db: NodePgDatabase, params: URLSearchParams): 
   const [{ total }] = await db.select({ total: count() }).from(comicIssues).where(where);
   const boundedPage = Math.min(page, Math.max(1, Math.ceil(total / pageSize)));
   const issues = await db.select({ id: comicIssues.id, title: comicIssues.title, year: comicIssues.year,
+    description: comicIssues.description, readingNote: comicIssues.readingNote,
     chapter: comicIssues.chapter, position: comicIssues.position, readerUrl: comicIssues.readerUrl, isRead: comicIssues.isRead,
   }).from(comicIssues).where(where).orderBy(asc(comicIssues.chapterOrder), asc(comicIssues.position))
     .limit(pageSize).offset((boundedPage - 1) * pageSize);

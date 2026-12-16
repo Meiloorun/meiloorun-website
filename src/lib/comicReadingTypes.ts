@@ -2,6 +2,7 @@ export const marvelSource = 'https://comicbookreadingorders.com/marvel/marvel-ma
 
 export type ComicIssue = {
   id: string; title: string; year: string | null; chapter: string;
+  description: string | null; readingNote: string | null;
   position: number; readerUrl: string | null; isRead: boolean;
 };
 export type ReadingChapter = { id: string; title: string; total: number; read: number; sourceUrl: string };

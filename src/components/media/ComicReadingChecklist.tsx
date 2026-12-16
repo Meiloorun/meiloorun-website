@@ -94,10 +94,14 @@ export default function ComicReadingChecklist({ initialSummary, canEdit: initial
       <ol className={styles.issues} aria-busy={loading || saving}>
         {data?.issues.map(issue => (
           <li key={issue.id} className={styles.issue} data-read={issue.isRead}>
+            {issue.readingNote && <p className={styles.readingNote}>{issue.readingNote}</p>}
             <label>
               <input type="checkbox" checked={issue.isRead} disabled={!canEdit || saving || loading} onChange={event => void markRead(issue.id, event.target.checked)} />
               <span className={styles.position}>{String(issue.position).padStart(4, '0')}</span>
-              <span className={styles.issueTitle}>{issue.title}{issue.year && <small> ({issue.year})</small>}</span>
+              <span className={styles.issueTitle}>
+                {issue.title}{issue.year && <small> ({issue.year})</small>}
+                {issue.description && <span className={styles.description}>{issue.description}</span>}
+              </span>
               <span className={styles.readLabel}>{issue.isRead ? 'Read' : 'Unread'}</span>
             </label>
             <a href={comicWikiSearchUrl(issue.title, issue.year)} target="_blank" rel="noreferrer"

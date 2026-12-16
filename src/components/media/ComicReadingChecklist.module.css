@@ -20,7 +20,10 @@
 .status { font: .8rem var(--font-label); margin-block: 24px 12px; }
 .error { margin-top: 20px; padding: 12px; border: 2px solid var(--color-ink); }
 .issues { list-style: none; padding: 0; margin: 0; }
-.issue { display: flex; gap: 16px; align-items: center; border-top: 1px solid var(--color-muted); padding: 14px 0; }
+.issue { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px 16px; align-items: center; border-top: 1px solid var(--color-muted); padding: 14px 0; }
+.readingNote, .description { color: #1845ac; font-size: .9rem; line-height: 1.5; overflow-wrap: anywhere; white-space: pre-line; }
+.readingNote { grid-column: 1 / -1; margin: 0; border-left: 3px solid currentColor; padding-left: 12px; }
+.description { display: block; margin-top: 2px; }
 .issue label { display: flex; align-items: center; gap: 14px; flex: 1; min-width: 0; }
 .issue input { width: 21px; height: 21px; flex-shrink: 0; accent-color: var(--color-ink); }
 .issueTitle { flex: 1; overflow-wrap: anywhere; line-height: 1.5; }

@@ -21,12 +21,21 @@ test('comic migrations, read/unread changes, filters and pagination persist pers
   try {
     await migrate(db, { migrationsFolder: './drizzle' });
     const seeded = await readingSummary(db);
-    assert.equal(seeded.total, 19997, 'The data migration populates the full public catalogue');
+    assert.equal(seeded.total, 19999, 'The catalogue includes both additional annotated issues');
+    const { rows: [notes] } = await client.query(`
+      SELECT count(description)::int AS descriptions, count(reading_note)::int AS instructions,
+             count(DISTINCT position)::int AS positions FROM comic_issues
+    `);
+    assert.deepEqual(notes, { descriptions: 283, instructions: 38, positions: seeded.total });
+    const firstPage = await readingPage(db, new URLSearchParams());
+    const strange = firstPage.issues.find(row => row.id === 'strange-tales-110');
+    assert.match(strange.readingNote, /#110-128/);
+    assert.equal(strange.description, 'First appearance of Doctor Strange');
     const [firstIssue] = await db.select({ id: comicIssues.id }).from(comicIssues).limit(1);
     await markComicRead(db, firstIssue.id, true);
     await migrate(db, { migrationsFolder: './drizzle' });
     const migratedAgain = await readingSummary(db);
-    assert.equal(migratedAgain.total, 19997, 'Repeated deployments do not duplicate issues');
+    assert.equal(migratedAgain.total, seeded.total, 'Repeated deployments do not duplicate issues');
     assert.equal(migratedAgain.read, 1, 'Repeated deployments preserve reading progress');
     await db.delete(comicIssues); // The following assertions use a small, isolated test catalogue.
     await db.insert(comicIssues).values([issue('a'), issue('b', 2), issue('c', 3, 'part-2'), { ...issue('archived'), active: false }]);
