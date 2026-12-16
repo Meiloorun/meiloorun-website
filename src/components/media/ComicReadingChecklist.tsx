@@ -1,4 +1,4 @@
-import { useEffect, useId, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { marvelSource, todayInLondon, type ComicIssue, type ReadingPage, type ReadingSummary } from '../../lib/comicReadingTypes';
 import { comicWikiSearchUrl } from '../../lib/comicWiki';
 import ComicEventCard from './ComicEventCard';
@@ -13,7 +13,7 @@ export default function ComicReadingChecklist({ initialSummary, canEdit: initial
   const formId = useId();
   const [expanded, setExpanded] = useState(false);
   const [summary, setSummary] = useState(initialSummary || emptySummary);
-  const [data, setData] = useState<ReadingPage>();
+  const [data, setData] = useState<ReadingPage & { unfiltered: boolean }>();
   const [chapter, setChapter] = useState('');
   const [status, setStatus] = useState('all');
   const [search, setSearch] = useState('');
@@ -24,6 +24,11 @@ export default function ComicReadingChecklist({ initialSummary, canEdit: initial
   const [saving, setSaving] = useState(false);
   const [canEdit, setCanEdit] = useState(initiallyCanEdit);
   const [error, setError] = useState(initialSummary ? '' : 'Reading progress is temporarily unavailable.');
+  const [jump, setJump] = useState<{ target: NonNullable<ReadingPage['next']>; sequence: number }>();
+  const targetRow = useRef<HTMLLIElement>(null);
+  const pendingJump = useRef(false);
+  const next = data?.next;
+  const currentChapter = summary.chapters.find(part => part.id === next?.chapter);
 
   useEffect(() => {
     if (!expanded) return;
@@ -38,7 +43,10 @@ export default function ComicReadingChecklist({ initialSummary, canEdit: initial
         const response = await fetch(`/api/comics/reading?${params}`, { cache: 'no-store', signal: controller.signal });
         if (!response.ok) throw new Error('Could not load the reading list. Please retry.');
         const value: ReadingPage = await response.json();
-        if (!controller.signal.aborted) { setData(value); setSummary(value.summary); }
+        if (!controller.signal.aborted) {
+          setData({ ...value, unfiltered: !chapter && !query && status === 'all' });
+          setSummary(value.summary);
+        }
       } catch (error) {
         if (!disposed) setError(controller.signal.aborted ? 'The reading list took too long to load. Please retry.' : error instanceof Error ? error.message : 'Could not load reading progress.');
       } finally { clearTimeout(timeout); if (!disposed) setLoading(false); }
@@ -48,6 +56,28 @@ export default function ComicReadingChecklist({ initialSummary, canEdit: initial
 
   const today = canEdit && expanded ? todayInLondon() : undefined;
   const [editingDate, setEditingDate] = useState<string | null>(null);
+
+  function continueReading() {
+    if (!next) return;
+    setEditingDate(null);
+    setSearch('');
+    setQuery('');
+    setChapter('');
+    setStatus('all');
+    setPage(next.page);
+    pendingJump.current = true;
+    setJump(previous => ({ target: next, sequence: (previous?.sequence ?? 0) + 1 }));
+  }
+
+  useEffect(() => {
+    if (!pendingJump.current || !jump || loading || !data) return;
+    if (!data.unfiltered || data.page !== jump.target.page) return;
+    const row = targetRow.current;
+    pendingJump.current = false;
+    if (!row) return;
+    row.focus({ preventScroll: true });
+    row.scrollIntoView({ block: 'center' });
+  }, [jump, loading, data]);
 
   async function markRead(id: string, isRead: boolean, selectedDate?: string) {
     if (!canEdit || saving || loading) return;
@@ -83,9 +113,11 @@ export default function ComicReadingChecklist({ initialSummary, canEdit: initial
 
   const entries = data ? [...data.issues, ...data.events].sort((a, b) => a.position - b.position) : [];
 
-  function renderIssue(issue: ComicIssue) {
+  function renderIssue(issue: ComicIssue, eventId: string | null = null) {
+    const target = jump?.target.id === issue.id && jump.target.eventId === eventId;
     return (
-      <li key={issue.id} className={styles.issue} data-read={issue.isRead}>
+      <li key={issue.id} className={styles.issue} data-read={issue.isRead}
+        ref={target ? targetRow : undefined} tabIndex={target ? -1 : undefined}>
         {issue.readingNote && <p className={styles.readingNote}>{issue.readingNote}</p>}
         <label>
           <input type="checkbox" checked={issue.isRead} disabled={!canEdit || saving || loading} onChange={event => void markRead(issue.id, event.target.checked)} />
@@ -131,6 +163,17 @@ export default function ComicReadingChecklist({ initialSummary, canEdit: initial
     </summary>
     <div className={styles.body}>
       <progress className={styles.progress} value={summary.read} max={summary.total || 1} aria-label="Marvel reading progress" />
+      {next && (
+        <div className={styles.resume}>
+          <div>
+            <span>Current chapter · {currentChapter?.title ?? next.chapter}</span>
+            <strong>{next.title}{next.year && ` (${next.year})`}</strong>
+            {next.eventTitle && <span>Event · {next.eventTitle}</span>}
+          </div>
+          <button type="button" disabled={saving || loading} onClick={continueReading}>Jump to issue ↓</button>
+        </div>
+      )}
+      {summary.total > 0 && summary.read === summary.total && <p className={styles.status}>All issues read. You’re caught up!</p>}
       <p className={styles.intro}>One issue at a time. Following the <a href={marvelSource} target="_blank" rel="noreferrer">Comic Book Reading Orders Marvel master list ↗</a>.</p>
       <p className={styles.status}>Includes publicly available parts and their event lists. Membership-only lists are excluded.</p>
       <p className={styles.status}>{canEdit ? 'Unchecking an issue clears its reading date.' : <>Reading progress is view-only. <a href="/admin">Sign in as admin</a> to make changes.</>}</p>
@@ -151,8 +194,9 @@ export default function ComicReadingChecklist({ initialSummary, canEdit: initial
       <p role="status" className={styles.status}>{loading ? 'Loading issues…' : saving ? 'Saving progress…' : summary.total ? `${data?.total.toLocaleString() ?? summary.total.toLocaleString()} entries in this view. Events count as one entry.` : 'No issues have been added yet.'}</p>
       <ol className={styles.issues} aria-busy={loading || saving}>
         {entries.map(entry => 'issues' in entry ? (
-          <ComicEventCard key={JSON.stringify([entry.id, query, status])} event={entry}
-            filtered={Boolean(query) || status !== 'all'} renderIssue={renderIssue} />
+          <ComicEventCard key={JSON.stringify([entry.id, query, status, jump?.target.eventId === entry.id && jump.sequence])} event={entry}
+            initiallyOpen={Boolean(query) || status !== 'all' || jump?.target.eventId === entry.id}
+            renderIssue={issue => renderIssue(issue, entry.id)} />
         ) : renderIssue(entry))}
       </ol>
       {!loading && data && data.total === 0 && summary.total > 0 && <p>No issues or events match these filters.</p>}

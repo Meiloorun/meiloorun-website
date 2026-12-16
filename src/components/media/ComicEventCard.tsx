@@ -4,15 +4,15 @@ import styles from './ComicEventCard.module.css';
 
 type Props = {
   event: ComicEvent;
-  filtered: boolean;
+  initiallyOpen: boolean;
   renderIssue: (issue: ComicIssue) => ReactNode;
 };
 
-export default function ComicEventCard({ event, filtered, renderIssue }: Props) {
+export default function ComicEventCard({ event, initiallyOpen, renderIssue }: Props) {
   const listId = useId();
   const complete = event.total > 0 && event.read === event.total;
   const started = event.read > 0 && !complete;
-  const [open, setOpen] = useState(filtered || started);
+  const [open, setOpen] = useState(initiallyOpen || started);
 
   return <li className={styles.card}>
     <div className={styles.header}>

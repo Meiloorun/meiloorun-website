@@ -24,10 +24,9 @@ export async function readingSummary(db: NodePgDatabase): Promise<ReadingSummary
 // Only expose the UK calendar date on the public checklist.
 const readDate = sql<string | null>`to_char(${comicIssues.readAt} AT TIME ZONE 'Europe/London', 'YYYY-MM-DD')`;
 
-export async function readingPage(db: NodePgDatabase, params: URLSearchParams): Promise<ReadingPage> {
-  const pageSize = 75;
-  const requested = Number(params.get('page') || 1);
-  const page = Number.isSafeInteger(requested) && requested > 0 ? Math.min(requested, 100000) : 1;
+const pageSize = 75;
+
+function readingEntries(db: NodePgDatabase, params: URLSearchParams) {
   const query = (params.get('q') || '').trim().slice(0, 150);
   const chapter = params.get('chapter');
   const status = params.get('status');
@@ -43,15 +42,49 @@ export async function readingPage(db: NodePgDatabase, params: URLSearchParams): 
     .innerJoin(comicEvents, eq(comicEvents.id, links.eventId))
     .where(and(eq(links.issueId, comicIssues.id), eq(comicEvents.chapter, comicIssues.chapter)));
   const standalone = db.select({ id: comicIssues.id, position: comicIssues.position,
+    unread: sql<boolean>`not ${comicIssues.isRead}`.as('unread'),
     isEvent: sql<boolean>`false`.as('is_event') }).from(comicIssues)
     .where(and(matches, titleMatch, chapter ? eq(comicIssues.chapter, chapter) : undefined, notExists(membership)));
   const groups = db.select({ id: comicEvents.id, position: comicEvents.position,
+    unread: sql<boolean>`bool_or(not ${comicIssues.isRead})`.as('unread'),
     isEvent: sql<boolean>`true`.as('is_event') }).from(comicEvents)
     .innerJoin(links, eq(links.eventId, comicEvents.id))
     .innerJoin(comicIssues, eq(comicIssues.id, links.issueId))
     .where(and(matches, eventMatch, chapter ? eq(comicEvents.chapter, chapter) : undefined))
     .groupBy(comicEvents.id);
   const entries = standalone.unionAll(groups).as('entries');
+  return { entries, matches, eventMatch };
+}
+
+async function nextUnread(db: NodePgDatabase): Promise<ReadingPage['next']> {
+  // Number the unfiltered list before looking for unread entries. Each event takes one slot.
+  const { entries } = readingEntries(db, new URLSearchParams());
+  const ranked = db.select({
+    id: entries.id, isEvent: entries.isEvent, unread: entries.unread,
+    rank: sql<number>`row_number() over (order by ${entries.position}, ${entries.id})`.mapWith(Number).as('rank'),
+  }).from(entries).as('ranked');
+  const [entry] = await db.select().from(ranked).where(eq(ranked.unread, true)).orderBy(ranked.rank).limit(1);
+  if (!entry) return null;
+
+  const page = Math.ceil(entry.rank / pageSize);
+  const fields = { id: comicIssues.id, title: comicIssues.title, year: comicIssues.year };
+  if (entry.isEvent) {
+    const [issue] = await db.select({ ...fields, chapter: comicEvents.chapter, eventTitle: comicEvents.title })
+      .from(links).innerJoin(comicEvents, eq(comicEvents.id, links.eventId))
+      .innerJoin(comicIssues, eq(comicIssues.id, links.issueId))
+      .where(and(eq(links.eventId, entry.id), eq(comicIssues.active, true), eq(comicIssues.isRead, false)))
+      .orderBy(links.position).limit(1);
+    return issue ? { ...issue, eventId: entry.id, page } : null;
+  }
+  const [issue] = await db.select({ ...fields, chapter: comicIssues.chapter }).from(comicIssues)
+    .where(eq(comicIssues.id, entry.id));
+  return issue ? { ...issue, eventId: null, eventTitle: null, page } : null;
+}
+
+export async function readingPage(db: NodePgDatabase, params: URLSearchParams): Promise<ReadingPage> {
+  const requested = Number(params.get('page') || 1);
+  const page = Number.isSafeInteger(requested) && requested > 0 ? Math.min(requested, 100000) : 1;
+  const { entries, matches, eventMatch } = readingEntries(db, params);
   const [{ total }] = await db.select({ total: count() }).from(entries);
   const boundedPage = Math.min(page, Math.max(1, Math.ceil(total / pageSize)));
   const rows = await db.select().from(entries).orderBy(asc(entries.position), asc(entries.id))
@@ -80,7 +113,7 @@ export async function readingPage(db: NodePgDatabase, params: URLSearchParams): 
         issues: all.filter(member => member.visible).map(member => member.issue) });
     }
   }
-  return { summary: await readingSummary(db), issues, events, total, page: boundedPage, pageSize };
+  return { summary: await readingSummary(db), next: await nextUnread(db), issues, events, total, page: boundedPage, pageSize };
 }
 
 export async function markComicRead(db: NodePgDatabase, id: string, isRead: boolean, selectedDate?: string) {

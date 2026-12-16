@@ -4,7 +4,7 @@ import { PGlite } from '@electric-sql/pglite';
 import { drizzle } from 'drizzle-orm/pglite';
 import { migrate } from 'drizzle-orm/pglite/migrator';
 import { eq } from 'drizzle-orm';
-import { comicIssues } from '../src/db/schema.ts';
+import { comicEvents, comicEventIssues, comicIssues } from '../src/db/schema.ts';
 import { markComicRead, readingPage, readingSummary } from '../src/lib/comicReading.ts';
 import { marvelSource } from '../src/lib/comicReadingTypes.ts';
 import { withTrackerRuntime } from '../src/lib/trackerRuntime.mjs';
@@ -28,6 +28,8 @@ test('comic migrations, read/unread changes, filters and pagination persist pers
     `);
     assert.deepEqual(notes, { descriptions: 283, instructions: 38, positions: seeded.total });
     const firstPage = await readingPage(db, new URLSearchParams());
+    assert.equal(firstPage.next.id, firstPage.issues[0].id);
+    assert.equal(firstPage.next.page, 1);
     const strange = firstPage.issues.find(row => row.id === 'strange-tales-110');
     assert.match(strange.readingNote, /#110-128/);
     assert.equal(strange.description, 'First appearance of Doctor Strange');
@@ -95,6 +97,27 @@ test('comic migrations, read/unread changes, filters and pagination persist pers
     const last = await readingPage(db, new URLSearchParams('page=999999999'));
     assert.equal(last.page, 2);
     assert.equal(last.issues.length, 8);
+    await db.update(comicIssues).set({ isRead: true });
+    assert.equal((await readingPage(db, new URLSearchParams())).next, null);
+    await markComicRead(db, 'page-72', false);
+    await markComicRead(db, 'page-73', false);
+    const filteredPage = await readingPage(db, new URLSearchParams('chapter=part-2&status=read&q=Example'));
+    assert.equal(filteredPage.next.id, 'page-72');
+    assert.equal(filteredPage.next.page, 2, 'The global jump ignores active filters');
+    await db.insert(comicEvents).values({ id: 'test-event', title: 'Test event', position: 76,
+      chapter: 'part-1', sourceUrl: marvelSource });
+    await db.insert(comicEventIssues).values([
+      { eventId: 'test-event', issueId: 'page-73', position: 1 },
+      { eventId: 'test-event', issueId: 'page-72', position: 2 },
+    ]);
+    const resume = (await readingPage(db, new URLSearchParams())).next;
+    assert.equal(resume.id, 'page-73', 'Use the event’s own reading order');
+    assert.equal(resume.eventId, 'test-event');
+    assert.equal(resume.page, 2);
+    await markComicRead(db, 'page-73', true);
+    const destination = await readingPage(db, new URLSearchParams({ page: String(resume.page) }));
+    assert.equal(destination.events[0].id, resume.eventId);
+    assert.equal(destination.next.id, 'page-72');
   } finally { await client.close(); }
 });
 

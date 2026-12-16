@@ -21,5 +21,9 @@ export type ComicEvent = {
 };
 export type ReadingPage = {
   summary: ReadingSummary; issues: ComicIssue[]; events: ComicEvent[];
+  next: {
+    id: string; title: string; year: string | null; chapter: string; page: number;
+    eventId: string | null; eventTitle: string | null;
+  } | null;
   total: number; page: number; pageSize: number;
 };

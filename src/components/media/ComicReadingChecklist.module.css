@@ -8,6 +8,11 @@
 .checklist[open] .expand { transform: rotate(45deg); }
 .body { padding: clamp(16px, 3vw, 32px); border-top: var(--border-heavy); }
 .progress { display: block; width: 100%; height: 14px; accent-color: var(--color-ink); }
+.resume { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-top: 18px; padding: 18px; border: var(--border-heavy); background: var(--color-accent); }
+.resume > div { display: grid; gap: 6px; overflow-wrap: anywhere; }
+.resume span { font: bold .75rem var(--font-label); text-transform: uppercase; }
+.resume strong { font: clamp(1.4rem, 3vw, 2rem)/1.15 var(--font-display); }
+.issue:focus { outline: 3px solid var(--color-ink); outline-offset: 3px; background: var(--color-accent); }
 .intro { line-height: 1.6; }
 .intro a { text-decoration-thickness: 2px; text-underline-offset: 3px; }
 .body button { cursor: pointer; background: var(--color-ink); color: var(--color-paper); border: 2px solid var(--color-ink); padding: 10px 14px; font: bold .8rem var(--font-label); }
