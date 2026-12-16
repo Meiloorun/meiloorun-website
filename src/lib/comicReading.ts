@@ -15,10 +15,18 @@ export async function readingSummary(db: NodePgDatabase): Promise<ReadingSummary
   const rows = await db.select({
     id: comicIssues.chapter, title: comicIssues.chapterTitle, sourceUrl: comicIssues.sourceUrl,
     total: count().as('total_count'), read: sql<number>`count(*) filter (where ${comicIssues.isRead})`.mapWith(Number).as('read_count'),
+    readThisMonth: sql<number>`count(*) filter (where ${comicIssues.isRead}
+      and date_trunc('month', ${comicIssues.readAt} at time zone 'Europe/London')
+        = date_trunc('month', now() at time zone 'Europe/London'))`.mapWith(Number),
   }).from(comicIssues).where(eq(comicIssues.active, true))
     .groupBy(comicIssues.chapter, comicIssues.chapterTitle, comicIssues.sourceUrl, comicIssues.chapterOrder)
     .orderBy(asc(comicIssues.chapterOrder));
-  return { chapters: rows, total: rows.reduce((n, row) => n + row.total, 0), read: rows.reduce((n, row) => n + row.read, 0) };
+  return {
+    chapters: rows.map(({ id, title, sourceUrl, total, read }) => ({ id, title, sourceUrl, total, read })),
+    total: rows.reduce((n, row) => n + row.total, 0),
+    read: rows.reduce((n, row) => n + row.read, 0),
+    readThisMonth: rows.reduce((n, row) => n + row.readThisMonth, 0),
+  };
 }
 
 // Only expose the UK calendar date on the public checklist.

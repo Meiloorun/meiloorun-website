@@ -4,8 +4,22 @@ import { comicWikiSearchUrl } from '../../lib/comicWiki';
 import ComicEventCard from './ComicEventCard';
 import styles from './ComicReadingChecklist.module.css';
 
-const emptySummary: ReadingSummary = { total: 0, read: 0, chapters: [] };
+const emptySummary: ReadingSummary = { total: 0, read: 0, readThisMonth: 0, chapters: [] };
 const dateFormat = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZone: 'UTC' });
+
+function ProgressStat({ label, read, total }: { label: string; read: number; total: number }) {
+  const percent = total ? read / total * 100 : 0;
+  const display = percent > 0 && percent < 0.01 ? '<0.01%' : percent > 99.99 && percent < 100 ? '>99.99%' :
+    `${percent.toLocaleString('en-GB', { maximumFractionDigits: 2 })}%`;
+  return <div>
+    <span>{label}</span>
+    <div className={styles.statValue}>
+      <strong>{display}</strong>
+      <span>{read.toLocaleString('en-GB')} / {total.toLocaleString('en-GB')}</span>
+    </div>
+    <progress className={styles.progress} value={read} max={total || 1} aria-label={label} />
+  </div>;
+}
 
 export default function ComicReadingChecklist({ initialSummary, canEdit: initiallyCanEdit = false }: {
   initialSummary?: ReadingSummary; canEdit?: boolean;
@@ -28,7 +42,7 @@ export default function ComicReadingChecklist({ initialSummary, canEdit: initial
   const targetRow = useRef<HTMLLIElement>(null);
   const pendingJump = useRef(false);
   const next = data?.next;
-  const currentChapter = summary.chapters.find(part => part.id === next?.chapter);
+  const currentPart = summary.chapters.find(part => part.id === next?.chapter);
 
   useEffect(() => {
     if (!expanded) return;
@@ -106,7 +120,7 @@ export default function ComicReadingChecklist({ initialSummary, canEdit: initial
             read: event.read + Number(isRead) - Number(previous.isRead) };
         }),
       } : current);
-      if (!selectedDate) setRevision(value => value + 1);
+      setRevision(value => value + 1);
     } catch (error) { setError(error instanceof Error ? error.message : 'Could not save reading progress. Please retry.'); }
     finally { setSaving(false); }
   }
@@ -162,11 +176,21 @@ export default function ComicReadingChecklist({ initialSummary, canEdit: initial
       <span className={styles.expand} aria-hidden="true">+</span>
     </summary>
     <div className={styles.body}>
-      <progress className={styles.progress} value={summary.read} max={summary.total || 1} aria-label="Marvel reading progress" />
+      <div className={styles.stats}>
+        <ProgressStat label="Total progress" read={summary.read} total={summary.total} />
+        {currentPart && <ProgressStat label={`Current part · ${currentPart.title}`} read={currentPart.read} total={currentPart.total} />}
+        <div className={styles.month}>
+          <span>Read this month</span>
+          <div className={styles.statValue}>
+            <strong>{summary.readThisMonth.toLocaleString('en-GB')}</strong>
+            <span>{summary.readThisMonth === 1 ? 'issue' : 'issues'}</span>
+          </div>
+        </div>
+      </div>
       {next && (
         <div className={styles.resume}>
           <div>
-            <span>Current chapter · {currentChapter?.title ?? next.chapter}</span>
+            <span>Next unread issue</span>
             <strong>{next.title}{next.year && ` (${next.year})`}</strong>
             {next.eventTitle && <span>Event · {next.eventTitle}</span>}
           </div>

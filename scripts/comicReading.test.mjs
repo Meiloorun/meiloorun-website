@@ -73,6 +73,7 @@ test('comic migrations, read/unread changes, filters and pagination persist pers
     const summary = await readingSummary(db);
     assert.equal(summary.total, 3);
     assert.equal(summary.read, 1);
+    assert.equal(summary.readThisMonth, 1);
     assert.equal(summary.chapters[0].read, 1);
     const unread = await readingPage(db, new URLSearchParams('status=unread&chapter=part-1'));
     assert.deepEqual(unread.issues.map(row => row.id), ['b']);
@@ -86,6 +87,8 @@ test('comic migrations, read/unread changes, filters and pagination persist pers
     assert.equal((await markComicRead(db, 'a', true, '2024-02-29')).readDate, '2024-02-29');
     const edited = await readingPage(db, new URLSearchParams('status=read'));
     assert.equal(edited.issues[0].readDate, '2024-02-29');
+    assert.equal(edited.summary.readThisMonth, 0, 'Backdating a read issue removes it from this month');
+    assert.equal(edited.summary.read, 1);
     await markComicRead(db, 'a', false);
     const [reset] = await db.select().from(comicIssues).where(eq(comicIssues.id, 'a'));
     assert.equal(reset.readAt, null);
