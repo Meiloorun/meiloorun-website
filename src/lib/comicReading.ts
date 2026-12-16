@@ -21,6 +21,9 @@ export async function readingSummary(db: NodePgDatabase): Promise<ReadingSummary
   return { chapters: rows, total: rows.reduce((n, row) => n + row.total, 0), read: rows.reduce((n, row) => n + row.read, 0) };
 }
 
+// Only expose the UK calendar date on the public checklist.
+const readDate = sql<string | null>`to_char(${comicIssues.readAt} AT TIME ZONE 'Europe/London', 'YYYY-MM-DD')`;
+
 export async function readingPage(db: NodePgDatabase, params: URLSearchParams): Promise<ReadingPage> {
   const pageSize = 75;
   const requested = Number(params.get('page') || 1);
@@ -34,16 +37,22 @@ export async function readingPage(db: NodePgDatabase, params: URLSearchParams): 
   const [{ total }] = await db.select({ total: count() }).from(comicIssues).where(where);
   const boundedPage = Math.min(page, Math.max(1, Math.ceil(total / pageSize)));
   const issues = await db.select({ id: comicIssues.id, title: comicIssues.title, year: comicIssues.year,
-    description: comicIssues.description, readingNote: comicIssues.readingNote,
+    description: comicIssues.description, readingNote: comicIssues.readingNote, readDate,
     chapter: comicIssues.chapter, position: comicIssues.position, readerUrl: comicIssues.readerUrl, isRead: comicIssues.isRead,
   }).from(comicIssues).where(where).orderBy(asc(comicIssues.chapterOrder), asc(comicIssues.position))
     .limit(pageSize).offset((boundedPage - 1) * pageSize);
   return { summary: await readingSummary(db), issues, total, page: boundedPage, pageSize };
 }
 
-export async function markComicRead(db: NodePgDatabase, id: string, isRead: boolean) {
-  const [issue] = await db.update(comicIssues).set({ isRead, readAt: isRead ? new Date() : null })
-    .where(and(eq(comicIssues.id, id), eq(comicIssues.active, true))).returning({ id: comicIssues.id, isRead: comicIssues.isRead });
+export async function markComicRead(db: NodePgDatabase, id: string, isRead: boolean, selectedDate?: string) {
+  const timestamp = selectedDate
+    ? sql`(${selectedDate}::date + time '12:00') AT TIME ZONE 'Europe/London'`
+    : sql`case when ${comicIssues.isRead} then coalesce(${comicIssues.readAt}, now()) else now() end`;
+  const [issue] = await db.update(comicIssues).set({
+    isRead,
+    readAt: isRead ? timestamp : null,
+  }).where(and(eq(comicIssues.id, id), eq(comicIssues.active, true)))
+    .returning({ id: comicIssues.id, isRead: comicIssues.isRead, readDate });
   return issue;
 }
 

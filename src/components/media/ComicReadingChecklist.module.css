@@ -24,8 +24,12 @@
 .readingNote, .description { color: #1845ac; font-size: .9rem; line-height: 1.5; overflow-wrap: anywhere; white-space: pre-line; }
 .readingNote { grid-column: 1 / -1; margin: 0; border-left: 3px solid currentColor; padding-left: 12px; }
 .description { display: block; margin-top: 2px; }
+.readDate { display: block; margin-top: 4px; font: .75rem/1.5 var(--font-label); }
 .issue label { display: flex; align-items: center; gap: 14px; flex: 1; min-width: 0; }
-.issue input { width: 21px; height: 21px; flex-shrink: 0; accent-color: var(--color-ink); }
+.issue input[type=checkbox] { width: 21px; height: 21px; flex-shrink: 0; accent-color: var(--color-ink); }
+.dateEditor, .issue .editDate { grid-column: 1 / -1; justify-self: start; }
+.dateEditor { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; max-width: 100%; }
+.issue .editDate { padding: 4px 0; background: transparent; color: var(--color-ink); border: 0; text-decoration: underline; text-underline-offset: 3px; }
 .issueTitle { flex: 1; overflow-wrap: anywhere; line-height: 1.5; }
 .issueTitle small { color: var(--color-muted); white-space: nowrap; }
 .position, .readLabel, .issue > a { font: .75rem var(--font-label); }

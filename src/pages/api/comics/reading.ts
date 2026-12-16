@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 import { markComicRead, readingDatabase, readingPage } from '../../../lib/comicReading.ts';
 import { adminWriteError } from '../../../lib/adminRequest.ts';
+import { todayInLondon } from '../../../lib/comicReadingTypes.ts';
 
 export const prerender = false;
 const json = (body: unknown, status = 200) => Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } });
@@ -23,8 +24,16 @@ export const PUT: APIRoute = async ({ request, locals }) => {
   if (!body || typeof body.id !== 'string' || !body.id || body.id.length > 300 || typeof body.isRead !== 'boolean') {
     return json({ error: 'An issue ID and read status are required.' }, 400);
   }
+  const { readDate } = body;
+  if (readDate !== undefined) {
+    if (!body.isRead || typeof readDate !== 'string' || !/^[1-9]\d{3}-\d{2}-\d{2}$/.test(readDate)
+      || readDate > todayInLondon() || !Number.isFinite(Date.parse(readDate))
+      || new Date(readDate).toISOString().slice(0, 10) !== readDate) {
+      return json({ error: 'Choose a valid reading date up to today for a read issue.' }, 400);
+    }
+  }
   try {
-    const issue = await markComicRead(readingDatabase(), body.id, body.isRead);
+    const issue = await markComicRead(readingDatabase(), body.id, body.isRead, readDate);
     return issue ? json(issue) : json({ error: 'Issue not found.' }, 404);
   } catch { return json({ error: 'Could not save reading progress. Please retry.' }, 503); }
 };

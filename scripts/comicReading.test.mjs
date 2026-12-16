@@ -39,7 +39,8 @@ test('comic migrations, read/unread changes, filters and pagination persist pers
     assert.equal(migratedAgain.read, 1, 'Repeated deployments preserve reading progress');
     await db.delete(comicIssues); // The following assertions use a small, isolated test catalogue.
     await db.insert(comicIssues).values([issue('a'), issue('b', 2), issue('c', 3, 'part-2'), { ...issue('archived'), active: false }]);
-    assert.deepEqual(await markComicRead(db, 'a', true), { id: 'a', isRead: true });
+    const saved = await markComicRead(db, 'a', true);
+    assert.match(saved.readDate, /^\d{4}-\d{2}-\d{2}$/);
     const [read] = await db.select().from(comicIssues).where(eq(comicIssues.id, 'a'));
     assert.ok(read.readAt instanceof Date);
     const summary = await readingSummary(db);
@@ -52,10 +53,19 @@ test('comic migrations, read/unread changes, filters and pagination persist pers
     assert.equal((await readingPage(db, new URLSearchParams('q=%25'))).total, 0);
     assert.equal(await markComicRead(db, 'archived', true), undefined);
     assert.equal(await markComicRead(db, 'missing', true), undefined);
+    const summerEvening = new Date('2025-06-15T23:30:00Z');
+    await db.update(comicIssues).set({ readAt: summerEvening }).where(eq(comicIssues.id, 'a'));
+    assert.equal((await markComicRead(db, 'a', true)).readDate, '2025-06-16');
+    assert.equal((await markComicRead(db, 'a', true, '2024-02-29')).readDate, '2024-02-29');
+    const edited = await readingPage(db, new URLSearchParams('status=read'));
+    assert.equal(edited.issues[0].readDate, '2024-02-29');
     await markComicRead(db, 'a', false);
     const [reset] = await db.select().from(comicIssues).where(eq(comicIssues.id, 'a'));
     assert.equal(reset.readAt, null);
     assert.equal((await readingSummary(db)).read, 0);
+    await markComicRead(db, 'a', true);
+    const restored = await readingPage(db, new URLSearchParams('status=read'));
+    assert.equal(restored.issues[0].readDate, saved.readDate);
     await db.insert(comicIssues).values(Array.from({ length: 80 }, (_, i) => issue(`page-${i}`, i + 4)));
     const last = await readingPage(db, new URLSearchParams('page=999999999'));
     assert.equal(last.page, 2);
@@ -74,6 +84,10 @@ test('editing requires an admin session and validates JSON', async () => {
   assert.equal((await run(() => PUT(request({ id: 'a', isRead: true }, 'text/plain')))).status, 415);
   assert.equal((await run(() => PUT(request({ id: 'a', isRead: 'yes' })))).status, 400);
   assert.equal((await run(() => PUT(request({ id: '', isRead: true })))).status, 400);
+  for (const readDate of ['2025-02-29', '9999-01-01', '2024-13-01', 'yesterday', null, 123]) {
+    assert.equal((await run(() => PUT(request({ id: 'a', isRead: true, readDate })))).status, 400);
+  }
+  assert.equal((await run(() => PUT(request({ id: 'a', isRead: false, readDate: '2024-02-29' })))).status, 400);
   const response = await run(() => PUT(request({ id: 'a', isRead: true })));
   assert.equal(response.status, 503, 'An authorized request reaches the database layer, which has no URL in this test');
   assert.deepEqual(await response.json(), { error: 'Could not save reading progress. Please retry.' });

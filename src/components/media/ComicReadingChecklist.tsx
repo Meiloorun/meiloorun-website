@@ -1,9 +1,10 @@
 import { useEffect, useId, useState } from 'react';
-import { marvelSource, type ReadingPage, type ReadingSummary } from '../../lib/comicReadingTypes';
+import { marvelSource, todayInLondon, type ReadingPage, type ReadingSummary } from '../../lib/comicReadingTypes';
 import { comicWikiSearchUrl } from '../../lib/comicWiki';
 import styles from './ComicReadingChecklist.module.css';
 
 const emptySummary: ReadingSummary = { total: 0, read: 0, chapters: [] };
+const dateFormat = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZone: 'UTC' });
 
 export default function ComicReadingChecklist({ initialSummary, canEdit: initiallyCanEdit = false }: {
   initialSummary?: ReadingSummary; canEdit?: boolean;
@@ -44,14 +45,17 @@ export default function ComicReadingChecklist({ initialSummary, canEdit: initial
     return () => { disposed = true; clearTimeout(timeout); controller.abort(); };
   }, [expanded, chapter, status, query, page, revision]);
 
-  async function markRead(id: string, isRead: boolean) {
+  const today = canEdit && expanded ? todayInLondon() : undefined;
+  const [editingDate, setEditingDate] = useState<string | null>(null);
+
+  async function markRead(id: string, isRead: boolean, selectedDate?: string) {
     if (!canEdit || saving || loading) return;
     setSaving(true);
     setError('');
     try {
       const response = await fetch('/api/comics/reading', { method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ id, isRead }), signal: AbortSignal.timeout(15000),
+        body: JSON.stringify({ id, isRead, readDate: selectedDate }), signal: AbortSignal.timeout(15000),
       });
       if (!response.ok) {
         if (response.status === 401) setCanEdit(false);
@@ -59,8 +63,10 @@ export default function ComicReadingChecklist({ initialSummary, canEdit: initial
         throw new Error(body.error || 'Could not save reading progress.');
       }
       // Show only confirmed writes; reload counts and filtered pagination from PostgreSQL.
-      setData(current => current ? { ...current, issues: current.issues.map(issue => issue.id === id ? { ...issue, isRead } : issue) } : current);
-      setRevision(value => value + 1);
+      const { readDate } = await response.json();
+      setEditingDate(null);
+      setData(current => current ? { ...current, issues: current.issues.map(issue => issue.id === id ? { ...issue, isRead, readDate } : issue) } : current);
+      if (!selectedDate) setRevision(value => value + 1);
     } catch (error) { setError(error instanceof Error ? error.message : 'Could not save reading progress. Please retry.'); }
     finally { setSaving(false); }
   }
@@ -75,7 +81,7 @@ export default function ComicReadingChecklist({ initialSummary, canEdit: initial
       <progress className={styles.progress} value={summary.read} max={summary.total || 1} aria-label="Marvel reading progress" />
       <p className={styles.intro}>One issue at a time. Following the <a href={marvelSource} target="_blank" rel="noreferrer">Comic Book Reading Orders Marvel master list ↗</a>.</p>
       <p className={styles.status}>Includes publicly available parts and their event lists. Membership-only lists are excluded.</p>
-      <p className={styles.status}>{canEdit ? 'Admin editing is enabled.' : <>Reading progress is view-only. <a href="/admin">Sign in as admin</a> to make changes.</>}</p>
+      <p className={styles.status}>{canEdit ? 'Unchecking an issue clears its reading date.' : <>Reading progress is view-only. <a href="/admin">Sign in as admin</a> to make changes.</>}</p>
       <div className={styles.filters}>
         <label>Reading order<select value={chapter} disabled={saving} onChange={event => { setChapter(event.target.value); setPage(1); }}>
           <option value="">All parts</option>
@@ -101,6 +107,9 @@ export default function ComicReadingChecklist({ initialSummary, canEdit: initial
               <span className={styles.issueTitle}>
                 {issue.title}{issue.year && <small> ({issue.year})</small>}
                 {issue.description && <span className={styles.description}>{issue.description}</span>}
+                {issue.isRead && issue.readDate && (
+                  <time className={styles.readDate} dateTime={issue.readDate}>Read on {dateFormat.format(new Date(issue.readDate))}</time>
+                )}
               </span>
               <span className={styles.readLabel}>{issue.isRead ? 'Read' : 'Unread'}</span>
             </label>
@@ -108,6 +117,22 @@ export default function ComicReadingChecklist({ initialSummary, canEdit: initial
               aria-label={`Search Marvel Wiki for ${issue.title}${issue.year ? ` (${issue.year})` : ''}`}>
               Search wiki ↗
             </a>
+            {canEdit && issue.isRead && (editingDate === issue.id ? (
+              <form className={styles.dateEditor} onSubmit={event => {
+                event.preventDefault();
+                void markRead(issue.id, true, String(new FormData(event.currentTarget).get('readDate')));
+              }}>
+                <input type="date" name="readDate" aria-label={`Date read for ${issue.title}`}
+                  required max={today} defaultValue={issue.readDate ?? today} disabled={saving || loading} />
+                <button disabled={saving || loading}>Save date</button>
+                <button type="button" disabled={saving} onClick={() => setEditingDate(null)}>Cancel</button>
+              </form>
+            ) : (
+              <button className={styles.editDate} type="button" disabled={saving || loading}
+                aria-label={`Edit reading date for ${issue.title}`} onClick={() => setEditingDate(issue.id)}>
+                {issue.readDate ? 'Edit date' : 'Set date'}
+              </button>
+            ))}
           </li>
         ))}
       </ol>
