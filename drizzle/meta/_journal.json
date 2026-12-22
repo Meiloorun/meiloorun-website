@@ -50,6 +50,13 @@
       "when": 1797415006363,
       "tag": "0006_marvel_events",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1797902654863,
+      "tag": "0007_music_provider",
+      "breakpoints": true
     }
   ]
 }

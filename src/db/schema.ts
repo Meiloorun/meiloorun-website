@@ -5,10 +5,12 @@ import { boolean, check, index, integer, jsonb, pgTable, primaryKey, text, times
 export const siteSettings = pgTable('site_settings', {
   id: text('id').primaryKey().default('main'),
   mainGameId: integer('main_game_id'),
+  musicProvider: text('music_provider', { enum: ['listenbrainz', 'lastfm'] }).default('listenbrainz').notNull(),
   updatedAt: timestamp('updated_at', { withTimezone: true }).defaultNow().notNull(),
 }, table => [
   check('site_settings_singleton', sql`${table.id} = 'main'`),
   check('site_settings_positive_game_id', sql`${table.mainGameId} > 0`),
+  check('site_settings_music_provider', sql`${table.musicProvider} in ('listenbrainz', 'lastfm')`),
 ]);
 
 /** Private tracker snapshots, retry state, and Simkl synchronization records. */

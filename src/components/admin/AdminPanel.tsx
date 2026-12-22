@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { AdminStatus } from '../../lib/adminTypes';
 import styles from './AdminPage.module.css';
 import MainGameSettings from './MainGameSettings';
+import MusicSettingsForm from './MusicSettingsForm';
 
 const dateLabel = (value: string) => `${new Date(value).toISOString().slice(0, 16).replace('T', ' ')} UTC`;
 
@@ -93,6 +94,7 @@ export default function AdminPanel({ initialStatus, initialError = '' }: { initi
       </form> : <>
         <div className={styles.controls}><h2>WELCOME, MEILOORUN.</h2><button type="button" disabled={busy} onClick={() => void revoke({})}>Sign out</button></div>
         <MainGameSettings />
+        <MusicSettingsForm />
         <div className={styles.tools}>
           <a href="/life">Personal life dashboard<small>Today's calendar, tasks, and the week ahead.</small></a>
           <a href="/media/comics">Marvel reading checklist <span aria-hidden="true">↗</span><small>Mark issues read or unread.</small></a>

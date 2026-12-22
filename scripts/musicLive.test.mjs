@@ -4,17 +4,65 @@ import { withTrackerRuntime } from '../src/lib/trackerRuntime.mjs';
 import { loadLastFm } from '../src/lib/mediaTrackers.ts';
 import { loadNowPlaying } from '../src/lib/lastFm.ts';
 import { GET } from '../src/pages/api/music/now-playing.ts';
+import { databaseConnection } from '../src/db/client.ts';
+import { musicTracker } from '../src/lib/musicTracker.ts';
 
 const track = (name, playing = false) => ({ name, url: 'https://www.last.fm/music/test/_/' + name,
   artist: { '#text': 'Artist' }, ...(playing ? { '@attr': { nowplaying: 'true' } } : { date: { uts: '1700000000' } }) });
 
-test('now playing is fresh per request, excluded from stored history, and shares only overlapping calls', async () => {
+test('ListenBrainz uses public listens for history and weekly artists, and never stores playback', async t => {
+  const values = new Map();
+  const storage = { get: async key => values.get(key), put: async (key, value) => values.set(key, value) };
+  const env = { DATABASE_URL: 'postgres://localhost/music-test', LASTFM_API_KEY: 'must-stay-private', LISTENBRAINZ_USERNAME: ' listener ' };
+  t.mock.method(databaseConnection(env.DATABASE_URL).pool, 'query', async () => ({ rows: [['listenbrainz']] }));
+  const run = task => withTrackerRuntime({ env, storage }, task);
+  const source = run(() => musicTracker({ musicProvider: 'listenbrainz' }));
+  assert.equal(source.profileUrl, 'https://listenbrainz.org/user/listener/');
+  const now = Math.floor(Date.now() / 1000);
+  const listen = (artist, seconds) => ({ listened_at: now - seconds, track_metadata: {
+    track_name: 'Track', artist_name: artist, additional_info: { origin_url: 'javascript:alert(1)' },
+  } });
+  let historyCalls = 0, liveCalls = 0;
+  t.mock.method(globalThis, 'fetch', async url => {
+    assert.ok(url.startsWith('https://api.listenbrainz.org/1/user/listener/'));
+    assert.ok(!url.includes(env.LASTFM_API_KEY));
+    if (url.endsWith('/playing-now')) {
+      liveCalls++;
+      return Response.json({ payload: { listens: [{ track_metadata: { track_name: 'Live', artist_name: 'Artist' } }] } });
+    }
+    historyCalls++;
+    const rows = url.includes('min_ts=') ? [listen('A', 5), listen('B', 10), listen('B', 20), listen('C', 700000)] : [listen('A', 5)];
+    return Response.json({ payload: { listens: rows } });
+  });
+  const feed = await run(source.history);
+  assert.equal(feed.recent.length, 1);
+  assert.match(feed.recent[0].href, /^https:/);
+  assert.deepEqual(feed.topArtists.map(artist => artist.title), ['B', 'A']);
+  assert.equal(feed.topArtists[0].detail, '2 plays in the last 7 days');
+  await run(source.history);
+  assert.equal(historyCalls, 2);
+  assert.equal((await run(source.nowPlaying)).current[0].title, 'Live');
+  assert.equal((await (await run(() => GET())).json()).current[0].title, 'Live');
+  assert.equal(liveCalls, 2);
+  assert.ok(!JSON.stringify([...values.values()]).includes('Live'));
+});
+
+test('missing ListenBrainz username leaves music unconfigured without requesting another profile', async t => {
+  const fetch = t.mock.method(globalThis, 'fetch', async () => { throw new Error('Unexpected request'); });
+  const source = withTrackerRuntime({ env: {} }, () => musicTracker({ musicProvider: 'listenbrainz' }));
+  assert.equal((await source.history()).state, 'unconfigured');
+  assert.equal((await source.nowPlaying()).state, 'unconfigured');
+  assert.equal(fetch.mock.callCount(), 0);
+});
+
+test('now playing is fresh per request, excluded from stored history, and shares only overlapping calls', async t => {
   const originalFetch = globalThis.fetch;
   const originalNow = Date.now;
   let time = originalNow();
   Date.now = () => time;
   const values = new Map();
-  const env = { LASTFM_USERNAME: 'listener', LASTFM_API_KEY: 'synthetic-key' };
+  const env = { LASTFM_USERNAME: 'listener', LASTFM_API_KEY: 'synthetic-key', DATABASE_URL: 'postgres://localhost/music-test' };
+  t.mock.method(databaseConnection(env.DATABASE_URL).pool, 'query', async () => ({ rows: [['lastfm']] }));
   const storage = { get: async key => structuredClone(values.get(key)), put: async (key, value) => { values.set(key, structuredClone(value)); } };
   const run = task => withTrackerRuntime({ env, storage }, task);
   let playing = 'LiveA', recentCalls = 0, artistCalls = 0;

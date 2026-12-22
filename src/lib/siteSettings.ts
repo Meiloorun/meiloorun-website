@@ -10,6 +10,22 @@ export function siteSettingsDatabase() {
   return databaseConnection(url).db;
 }
 
+export type MusicSettings = Pick<typeof siteSettings.$inferSelect, 'musicProvider'>;
+
+export async function readMusicSettings(db: NodePgDatabase): Promise<MusicSettings> {
+  const [row] = await db.select({
+    musicProvider: siteSettings.musicProvider,
+  }).from(siteSettings).where(eq(siteSettings.id, 'main'));
+  return row ?? { musicProvider: 'listenbrainz' };
+}
+
+export async function saveMusicSettings(db: NodePgDatabase, settings: MusicSettings) {
+  const { musicProvider } = settings;
+  await db.insert(siteSettings).values({ id: 'main', musicProvider }).onConflictDoUpdate({
+    target: siteSettings.id, set: { musicProvider, updatedAt: new Date() },
+  });
+}
+
 export function validMainGameId(id: unknown): id is number | null {
   return id === null || (typeof id === 'number' && Number.isInteger(id) && id > 0 && id <= 2147483647);
 }

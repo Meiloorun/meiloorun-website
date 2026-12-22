@@ -68,7 +68,7 @@ export default function MediaPage() {
     </Section>
     <Section id="music" className={styles.category} contentClassName={styles.categoryContent}
       titleClassName={styles.categoryTitle} title="Music" tone="transparent"
-      eyebrow={<span className={styles.number}>06 / LAST.FM</span>}
+      eyebrow={<span className={styles.number}>06 / LISTENING LOG</span>}
       actions={<ActionLink href="/media/music">Explore Music</ActionLink>}
       decorations={<>
         <DecorativeImage src="/images/deco-dontoliver.svg" placement="center-right" width="240px" offsetX="-24px" rotation={0} opacity={0.7} hideOnMobile />

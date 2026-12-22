@@ -55,7 +55,7 @@ export default function NowPlaying({ initialFeed }: { initialFeed: NowPlayingFee
     </div>
     <div aria-live="polite">
       {feed.state === 'ready' ? <EntryList entries={feed.current} empty="Nothing playing right now." /> :
-        <p>{feed.state === 'unconfigured' ? 'Now playing will appear once Last.fm is connected.' : 'Live playback status is unavailable right now.'}</p>}
+        <p>{feed.state === 'unconfigured' ? 'Now playing will appear once the tracker is connected.' : 'Live playback status is unavailable right now.'}</p>}
     </div>
   </div>;
 }
