@@ -1,6 +1,6 @@
-import type { MediaEntry, NowPlayingFeed, TrackerFeed } from '../components/ui/TrackerPanel';
-import { cachedMediaFeed } from './mediaFeedCache.mjs';
-import { trackerDiagnostic, trackerRequest } from './trackerRequest.mjs';
+import type { MediaEntry, NowPlayingFeed, TrackerFeed } from '../media/feed.ts';
+import { cachedMediaFeed } from '../cache/mediaFeedCache.mjs';
+import { trackerDiagnostic, trackerRequest } from '../trackers/trackerRequest.mjs';
 
 type Listen = {
   listened_at?: number;

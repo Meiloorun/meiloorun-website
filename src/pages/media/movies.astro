@@ -1,9 +1,9 @@
 ---
 export const prerender = false;
-import { setting } from '../../lib/trackerRuntime.mjs';
+import { setting } from '../../lib/trackers/trackerRuntime.mjs';
 import MoviesPage from '../../components/media/MoviesPage';
 import PageLayout from '../../layouts/PageLayout.astro';
-import { loadSimkl } from '../../lib/mediaTrackers';
+import { loadSimkl } from '../../lib/media/simkl.mjs';
 const feed = await loadSimkl();
 ---
 

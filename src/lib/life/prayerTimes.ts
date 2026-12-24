@@ -1,6 +1,6 @@
 import { parse } from 'node-html-parser';
-import { readCache, writeCache } from './cacheStorage.mjs';
-import { calendarDateKey } from './dateKeys.ts';
+import { readCache, writeCache } from '../cache/cacheStorage.mjs';
+import { londonDateKey } from '../dates.ts';
 
 export const prayerTimesSource = 'https://khuddam.org.uk/salat/';
 const prayerNames = ['Fajr', 'Zuhr', 'Asr', 'Maghrib', 'Isha'] as const;
@@ -39,7 +39,7 @@ export function parseMubarakSchedule(html: string): PrayerSchedule {
 
 /** A successful fetch is reusable only on the same Europe/London calendar date. */
 export async function loadPrayerTimes(now = new Date()): Promise<PrayerTimesResult> {
-  const day = calendarDateKey(now, 'Europe/London');
+  const day = londonDateKey(now);
   if (pending.has(day)) return pending.get(day)!;
   const task = (async (): Promise<PrayerTimesResult> => {
     try {

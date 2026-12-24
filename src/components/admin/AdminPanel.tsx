@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import type { AdminStatus } from '../../lib/adminTypes';
+import type { AdminStatus } from '../../lib/admin/adminTypes';
 import styles from './AdminPage.module.css';
 import MainGameSettings from './MainGameSettings';
 import MusicSettingsForm from './MusicSettingsForm';

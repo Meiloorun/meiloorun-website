@@ -1,9 +1,9 @@
 import { and, count, desc, eq, max } from 'drizzle-orm';
 import type { NodePgDatabase } from 'drizzle-orm/node-postgres';
-import { dailyResults } from '../db/schema.ts';
-import { dailys, findDaily } from '../dailys/index.ts';
+import { dailyResults } from '../../db/schema.ts';
+import { dailys, findDaily } from '../../dailys/index.ts';
 import { answerError, cleanAnswers, parseSubmission } from './dailyFormat.ts';
-import { todayInLondon } from './londonDate.ts';
+import { todayInLondon } from '../dates.ts';
 
 export type DailyHistory = Awaited<ReturnType<typeof dailyHistory>>;
 export type DailyResult = DailyHistory['results'][number];

@@ -1,9 +1,9 @@
 import { useState, type SubmitEvent } from 'react';
 import type { DailyGame } from '../../dailys/types';
-import { answerError, cleanAnswers, maxAnswers, maxSubmission, parseSubmission } from '../../lib/dailyFormat';
+import { answerError, cleanAnswers, maxAnswers, maxSubmission, parseSubmission } from '../../lib/dailys/dailyFormat';
 import { AnswerList, Marker } from './AnswerList';
-import type { DailyResult } from '../../lib/dailys';
-import { todayInLondon } from '../../lib/londonDate';
+import type { DailyResult } from '../../lib/dailys/dailys';
+import { todayInLondon } from '../../lib/dates.ts';
 import styles from './DailysPage.module.css';
 
 export type Editor = 'addResult' | DailyResult;

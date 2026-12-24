@@ -1,12 +1,13 @@
 import type { APIRoute } from 'astro';
-import { adminBody, adminJson, adminWriteError } from '../../../lib/adminRequest.ts';
-import { readMusicSettings, saveMusicSettings, siteSettingsDatabase } from '../../../lib/siteSettings.ts';
+import { adminBody, adminJson, adminWriteError } from '../../../lib/admin/adminRequest.ts';
+import { readMusicSettings, saveMusicSettings } from '../../../lib/music/musicSettings.ts';
+import { requestDatabase } from '../../../db/client.ts';
 
 export const prerender = false;
 
 export const GET: APIRoute = async ({ locals }) => {
   if (!locals.adminSession) return adminJson({ error: 'Sign in as admin to view settings.' }, 401);
-  try { return adminJson(await readMusicSettings(siteSettingsDatabase())); }
+  try { return adminJson(await readMusicSettings(requestDatabase())); }
   catch { return adminJson({ error: 'Could not load music settings. Check database migrations.' }, 503); }
 };
 
@@ -21,7 +22,7 @@ export const PUT: APIRoute = async ({ request, locals }) => {
     return adminJson({ error: 'Choose ListenBrainz or Last.fm.' }, 400);
   }
   try {
-    await saveMusicSettings(siteSettingsDatabase(), { musicProvider });
+    await saveMusicSettings(requestDatabase(), { musicProvider });
     return adminJson({ musicProvider });
   } catch { return adminJson({ error: 'Could not save music settings.' }, 503); }
 };

@@ -2,24 +2,7 @@ import { Fragment, useId, type ReactNode } from 'react';
 import { ActionLink } from './ActionLink';
 import styles from './TrackerPanel.module.css';
 
-export interface MediaEntry {
-  title: string; href: string; image?: string; detail?: string; date?: string;
-  artists?: { title: string; href: string }[];
-}
-export interface TrackerFeed {
-  state: 'unconfigured' | 'ready' | 'unavailable';
-  current: MediaEntry[];
-  recent: MediaEntry[];
-  topArtists?: MediaEntry[];
-  topArtistsState?: TrackerFeed['state'];
-  updatedAt?: string;
-}
-export interface NowPlayingFeed {
-  state: TrackerFeed['state'];
-  current: MediaEntry[];
-  checkedAt: string;
-  retryAfter?: number;
-}
+import type { MediaEntry, TrackerFeed } from '../../lib/media/feed.ts';
 
 /** Always retains an external link, whether displaying a feed, an embed, or neither. */
 export function TrackerPanel({ name, profileUrl, feed, currentLabel = 'Currently consuming',

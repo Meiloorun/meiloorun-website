@@ -1,7 +1,8 @@
 import { MediaLayout } from './MediaLayout';
 import { Section } from '../ui/Section';
 import { MediaSectionDecorations } from './MediaSectionDecorations';
-import { TrackerPanel, type TrackerFeed } from '../ui/TrackerPanel';
+import { TrackerPanel } from '../ui/TrackerPanel';
+import type { TrackerFeed } from '../../lib/media/feed.ts';
 import styles from './MediaPage.module.css';
 
 export default function TvShowsPage({ simklUrl = 'https://simkl.com/', simklFeed, animeUrl, animeFeed }: {

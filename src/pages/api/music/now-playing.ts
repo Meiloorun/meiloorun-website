@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
-import { configuredMusicTracker } from '../../../lib/musicTracker.ts';
-import type { NowPlayingFeed } from '../../../components/ui/TrackerPanel';
+import { configuredMusicTracker } from '../../../lib/music/musicTracker.ts';
+import type { NowPlayingFeed } from '../../../lib/media/feed.ts';
 
 export const prerender = false;
 export const GET: APIRoute = async () => {

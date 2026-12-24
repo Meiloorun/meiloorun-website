@@ -1,14 +1,8 @@
-import { databaseConnection } from '../db/client.ts';
-import { setting, trackerRuntime } from './trackerRuntime.mjs';
+import { trackerRuntime } from '../trackers/trackerRuntime.mjs';
 import { adminConfig, adminSessionSeconds } from './adminAuth.ts';
 import type { AdminSession } from './adminTypes.ts';
 
 export const currentAdminConfig = () => adminConfig(trackerRuntime()?.env || {});
-export function adminDatabase() {
-  const url = setting('DATABASE_URL');
-  if (!url) throw new Error('Database is not configured');
-  return databaseConnection(url).db;
-}
 export const adminJson = (body: unknown, status = 200, extraHeaders?: HeadersInit) => Response.json(body, {
   status, headers: { 'Cache-Control': 'private, no-store', ...extraHeaders },
 });

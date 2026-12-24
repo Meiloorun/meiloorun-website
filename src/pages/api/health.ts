@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { trackerRuntime } from '../../lib/trackerRuntime.mjs';
+import { trackerRuntime } from '../../lib/trackers/trackerRuntime.mjs';
 
 export const prerender = false;
 export const GET: APIRoute = async () => {

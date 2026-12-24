@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { withTrackerRuntime } from '../src/lib/trackerRuntime.mjs';
-import { loadAniList, loadSimkl } from '../src/lib/mediaTrackers.ts';
-import { loadMainGame, loadLibraryArtwork } from '../src/lib/igdb.ts';
+import { withTrackerRuntime } from '../src/lib/trackers/trackerRuntime.mjs';
+import { loadAniList } from '../src/lib/media/aniList.ts';
+import { loadSimkl } from '../src/lib/media/simkl.mjs';
+import { loadMainGame, loadLibraryArtwork } from '../src/lib/games/igdb.ts';
 
 test('trackers respect one-minute AniList, five-minute Simkl, and longer IGDB cache intervals', async () => {
   const originalFetch = globalThis.fetch, originalNow = Date.now;

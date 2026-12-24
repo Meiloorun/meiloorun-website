@@ -4,8 +4,8 @@ import { PGlite } from '@electric-sql/pglite';
 import { drizzle } from 'drizzle-orm/pglite';
 import { migrate } from 'drizzle-orm/pglite/migrator';
 import { dailys, findDaily } from '../src/dailys/index.ts';
-import { parseSubmission, answerError } from '../src/lib/dailyFormat.ts';
-import { dailyHistory, deleteDaily, saveDaily } from '../src/lib/dailys.ts';
+import { parseSubmission, answerError } from '../src/lib/dailys/dailyFormat.ts';
+import { dailyHistory, deleteDaily, saveDaily } from '../src/lib/dailys/dailys.ts';
 import { POST, PUT, DELETE } from '../src/pages/api/dailys.ts';
 
 const krillion = findDaily('krillion');

@@ -1,8 +1,8 @@
-import { loadNowPlaying } from './lastFm.ts';
-import { loadLastFm } from './mediaTrackers.ts';
+import { loadLastFm, loadNowPlaying } from './lastFm.ts';
 import { listenBrainzNowPlaying, loadListenBrainz } from './listenBrainz.ts';
-import { readMusicSettings, siteSettingsDatabase, type MusicSettings } from './siteSettings.ts';
-import { setting } from './trackerRuntime.mjs';
+import { readMusicSettings, type MusicSettings } from './musicSettings.ts';
+import { requestDatabase } from '../../db/client.ts';
+import { setting } from '../trackers/trackerRuntime.mjs';
 
 export function musicTracker(settings: MusicSettings) {
   if (settings.musicProvider === 'lastfm') {
@@ -29,5 +29,5 @@ export function musicTracker(settings: MusicSettings) {
 }
 
 export async function configuredMusicTracker() {
-  return musicTracker(await readMusicSettings(siteSettingsDatabase()));
+  return musicTracker(await readMusicSettings(requestDatabase()));
 }

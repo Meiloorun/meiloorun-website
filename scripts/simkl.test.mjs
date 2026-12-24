@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { withTrackerRuntime } from '../src/lib/trackerRuntime.mjs';
-import { syncSimkl as sync, formatSimkl } from '../src/lib/simkl.mjs';
+import { withTrackerRuntime } from '../src/lib/trackers/trackerRuntime.mjs';
+import { syncSimkl as sync, formatSimkl } from '../src/lib/media/simkl.mjs';
 
 const row = (id, status = 'watching') => ({
   status, last_watched_at: '2026-10-01T00:00:00Z', next_to_watch: 'S01E02',

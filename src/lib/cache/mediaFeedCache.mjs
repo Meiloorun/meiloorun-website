@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import { readCache, writeCache } from './cacheStorage.mjs';
-import { trackerDiagnostic } from './trackerRequest.mjs';
+import { trackerDiagnostic } from '../trackers/trackerRequest.mjs';
 
 const pending = new Map();
 

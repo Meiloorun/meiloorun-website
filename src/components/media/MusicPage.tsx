@@ -1,7 +1,8 @@
 import type { ReactNode } from 'react';
 import { MediaLayout } from './MediaLayout';
 import { Section } from '../ui/Section';
-import { TrackerPanel, type TrackerFeed } from '../ui/TrackerPanel';
+import { TrackerPanel } from '../ui/TrackerPanel';
+import type { TrackerFeed } from '../../lib/media/feed.ts';
 import { MediaSectionDecorations } from './MediaSectionDecorations';
 import { ActionLink } from '../ui/ActionLink';
 import musicStyles from './MusicPage.module.css';

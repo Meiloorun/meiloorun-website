@@ -5,12 +5,12 @@ import { drizzle } from 'drizzle-orm/pglite';
 import { migrate } from 'drizzle-orm/pglite/migrator';
 import { createDatabaseCache } from '../src/db/cache.ts';
 import { trackerCache } from '../src/db/schema.ts';
-import { withTrackerRuntime } from '../src/lib/trackerRuntime.mjs';
-import { withNodeTrackerRuntime } from '../src/lib/nodeTrackerRuntime.mjs';
-import { trackerRuntime } from '../src/lib/trackerRuntime.mjs';
+import { withTrackerRuntime } from '../src/lib/trackers/trackerRuntime.mjs';
+import { withNodeTrackerRuntime } from '../src/lib/trackers/nodeTrackerRuntime.mjs';
+import { trackerRuntime } from '../src/lib/trackers/trackerRuntime.mjs';
 import { closeDatabases } from '../src/db/client.ts';
-import { cachedMediaFeed } from '../src/lib/mediaFeedCache.mjs';
-import { cachedGameMetadata } from '../src/lib/gameMetadataCache.mjs';
+import { cachedMediaFeed } from '../src/lib/cache/mediaFeedCache.mjs';
+import { cachedGameMetadata } from '../src/lib/games/gameMetadataCache.mjs';
 
 test('generated migration and Drizzle storage support upserts and portable keys', async () => {
   const client = new PGlite();

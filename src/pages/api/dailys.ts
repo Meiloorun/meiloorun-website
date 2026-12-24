@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
-import { adminBody, adminDatabase, adminJson, adminWriteError } from '../../lib/adminRequest.ts';
-import { DailyInputError, deleteDaily, saveDaily } from '../../lib/dailys.ts';
+import { adminBody, adminJson, adminWriteError } from '../../lib/admin/adminRequest.ts';
+import { requestDatabase } from '../../db/client.ts';
+import { DailyInputError, deleteDaily, saveDaily } from '../../lib/dailys/dailys.ts';
 
 export const prerender = false;
 
@@ -12,8 +13,8 @@ export const POST: APIRoute = async ({ request, locals }) => {
   catch { return adminJson({ error: 'Expected a JSON entry under 32 KB.' }, 400); }
   try {
     const gameId = request.method === 'DELETE'
-      ? await deleteDaily(adminDatabase(), body)
-      : await saveDaily(adminDatabase(), body, request.method === 'PUT');
+      ? await deleteDaily(requestDatabase(), body)
+      : await saveDaily(requestDatabase(), body, request.method === 'PUT');
     return adminJson({ gameId });
   } catch (error) {
     if (error instanceof DailyInputError) return adminJson({ error: error.message }, 400);

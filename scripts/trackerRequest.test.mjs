@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { trackerRequest, trackerDiagnostic, trackerErrorMessages } from '../src/lib/trackerRequest.mjs';
+import { trackerRequest, trackerDiagnostic, trackerErrorMessages } from '../src/lib/trackers/trackerRequest.mjs';
 
 test('tracker errors distinguish HTTP, challenge, malformed JSON and network failures without exposing credentials', async () => {
   const originalFetch = globalThis.fetch;

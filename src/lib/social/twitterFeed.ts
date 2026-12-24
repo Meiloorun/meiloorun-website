@@ -1,5 +1,5 @@
-import { readCache, writeCache } from './cacheStorage.mjs';
-import { trackerDiagnostic, trackerRequest } from './trackerRequest.mjs';
+import { readCache, writeCache } from '../cache/cacheStorage.mjs';
+import { trackerDiagnostic, trackerRequest } from '../trackers/trackerRequest.mjs';
 import { twitterUsername } from './twitterTypes.ts';
 import type { TwitterFeed, TwitterPost } from './twitterTypes.ts';
 

@@ -3,11 +3,12 @@ import { test } from 'node:test';
 import { PGlite } from '@electric-sql/pglite';
 import { drizzle } from 'drizzle-orm/pglite';
 import { migrate } from 'drizzle-orm/pglite/migrator';
-import { readMainGameId, saveMainGameId, readMusicSettings, saveMusicSettings } from '../src/lib/siteSettings.ts';
+import { readMainGameId, saveMainGameId } from '../src/lib/games/gameSettings.ts';
+import { readMusicSettings, saveMusicSettings } from '../src/lib/music/musicSettings.ts';
 import { GET as getMusic, PUT as putMusic } from '../src/pages/api/admin/music.ts';
 import { siteSettings } from '../src/db/schema.ts';
 import { GET, PUT } from '../src/pages/api/admin/main-game.ts';
-import { withTrackerRuntime } from '../src/lib/trackerRuntime.mjs';
+import { withTrackerRuntime } from '../src/lib/trackers/trackerRuntime.mjs';
 
 test('main game selection persists, replaces a single row, clears, and survives migrations', async () => {
   const client = new PGlite();

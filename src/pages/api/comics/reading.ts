@@ -1,13 +1,14 @@
 import type { APIRoute } from 'astro';
-import { markComicRead, readingDatabase, readingPage } from '../../../lib/comicReading.ts';
-import { adminWriteError } from '../../../lib/adminRequest.ts';
-import { todayInLondon } from '../../../lib/londonDate.ts';
+import { markComicRead, readingPage } from '../../../lib/comics/comicReading.ts';
+import { requestDatabase } from '../../../db/client.ts';
+import { adminWriteError } from '../../../lib/admin/adminRequest.ts';
+import { todayInLondon } from '../../../lib/dates.ts';
 
 export const prerender = false;
 const json = (body: unknown, status = 200) => Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } });
 
 export const GET: APIRoute = async ({ url }) => {
-  try { return json(await readingPage(readingDatabase(), url.searchParams)); }
+  try { return json(await readingPage(requestDatabase(), url.searchParams)); }
   catch { return json({ error: 'Reading progress is unavailable. Check the database migration.' }, 503); }
 };
 
@@ -33,7 +34,7 @@ export const PUT: APIRoute = async ({ request, locals }) => {
     }
   }
   try {
-    const issue = await markComicRead(readingDatabase(), body.id, body.isRead, readDate);
+    const issue = await markComicRead(requestDatabase(), body.id, body.isRead, readDate);
     return issue ? json(issue) : json({ error: 'Issue not found.' }, 404);
   } catch { return json({ error: 'Could not save reading progress. Please retry.' }, 503); }
 };

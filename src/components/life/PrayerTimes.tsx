@@ -1,4 +1,4 @@
-import type { PrayerTimesResult } from '../../lib/prayerTimes';
+import type { PrayerTimesResult } from '../../lib/life/prayerTimes';
 import styles from './LifePage.module.css';
 
 export function PrayerTimes({ result }: { result: PrayerTimesResult }) {

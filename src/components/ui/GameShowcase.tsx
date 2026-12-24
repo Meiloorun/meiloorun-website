@@ -2,12 +2,7 @@ import { ActionLink } from './ActionLink';
 import { InkLabel } from './InkLabel';
 import styles from './GameShowcase.module.css';
 
-export interface GameDetails {
-  id: number; title: string; url: string; slug?: string; summary?: string; cover?: string;
-  released?: string; developers: string[]; genres: string[]; platforms: string[];
-}
-
-export type GameResult = { state: 'ready'; game: GameDetails } | { state: 'unconfigured' | 'unavailable' | 'not-found' };
+import type { GameResult } from '../../lib/games/igdb.ts';
 
 export function GameShowcase({ result, collectionUrl }: { result: GameResult; collectionUrl?: string }) {
   if (result.state !== 'ready') return <div className={styles.empty}>

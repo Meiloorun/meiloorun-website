@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import type { MusicSettings } from '../../lib/siteSettings';
+import type { MusicSettings } from '../../lib/music/musicSettings.ts';
 import styles from './AdminPage.module.css';
 
 export default function MusicSettingsForm() {

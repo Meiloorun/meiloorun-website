@@ -3,10 +3,10 @@ import { Section } from '../ui/Section';
 import { InkLabel } from '../ui/InkLabel';
 import { ActionLink } from '../ui/ActionLink';
 import { DecorativeImage } from '../ui/DecorativeImage';
-import type { LifeData, LifeDay, LifeSourceState, LifeTask } from '../../lib/lifeTypes';
+import type { LifeData, LifeDay, LifeSourceState, LifeTask } from '../../lib/life/lifeTypes';
 import styles from './LifePage.module.css';
 import { PrayerTimes } from './PrayerTimes';
-import type { PrayerTimesResult } from '../../lib/prayerTimes';
+import type { PrayerTimesResult } from '../../lib/life/prayerTimes';
 
 const clock = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', hour: '2-digit', minute: '2-digit' });
 const sourceMessages: Record<LifeSourceState, string> = {

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { EntryList, type NowPlayingFeed } from '../ui/TrackerPanel';
+import { EntryList } from '../ui/TrackerPanel';
+import type { NowPlayingFeed } from '../../lib/media/feed.ts';
 import { DecorativeImage } from '../ui/DecorativeImage';
 import { RecordPlayer } from '../ui/RecordPlayer';
 import styles from './MusicPage.module.css';

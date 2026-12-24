@@ -1,11 +1,10 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { withTrackerRuntime } from '../src/lib/trackerRuntime.mjs';
-import { loadLastFm } from '../src/lib/mediaTrackers.ts';
-import { loadNowPlaying } from '../src/lib/lastFm.ts';
+import { withTrackerRuntime } from '../src/lib/trackers/trackerRuntime.mjs';
+import { loadLastFm, loadNowPlaying } from '../src/lib/music/lastFm.ts';
 import { GET } from '../src/pages/api/music/now-playing.ts';
 import { databaseConnection } from '../src/db/client.ts';
-import { musicTracker } from '../src/lib/musicTracker.ts';
+import { musicTracker } from '../src/lib/music/musicTracker.ts';
 
 const track = (name, playing = false) => ({ name, url: 'https://www.last.fm/music/test/_/' + name,
   artist: { '#text': 'Artist' }, ...(playing ? { '@attr': { nowplaying: 'true' } } : { date: { uts: '1700000000' } }) });

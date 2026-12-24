@@ -1,7 +1,13 @@
-import type { GameDetails, GameResult } from '../components/ui/GameShowcase';
 import { cachedGameMetadata } from './gameMetadataCache.mjs';
-import { setting } from './trackerRuntime.mjs';
-import { trackerRequest, trackerDiagnostic } from './trackerRequest.mjs';
+import { setting } from '../trackers/trackerRuntime.mjs';
+import { trackerRequest, trackerDiagnostic } from '../trackers/trackerRequest.mjs';
+
+export interface GameDetails {
+  id: number; title: string; url: string; slug?: string; summary?: string; cover?: string;
+  released?: string; developers: string[]; genres: string[]; platforms: string[];
+}
+
+export type GameResult = { state: 'ready'; game: GameDetails } | { state: 'unconfigured' | 'unavailable' | 'not-found' };
 
 interface IgdbGame {
   id: number; name: string; url: string; slug?: string; summary?: string; first_release_date?: number;

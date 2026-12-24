@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import type { DailyHistory } from '../../lib/dailys';
+import type { DailyHistory } from '../../lib/dailys/dailys';
 import { findDaily } from '../../dailys/index';
 import { AnswerList } from './AnswerList';
 import { SiteShell } from '../layout/SiteShell';

@@ -1,7 +1,9 @@
 // Server only: never import this module into a React component.
+import { cachedMediaFeed } from '../cache/mediaFeedCache.mjs';
+import { setting } from '../trackers/trackerRuntime.mjs';
 import { createHash } from 'node:crypto';
-import { readCache as readJson, writeCache as saveJson } from './cacheStorage.mjs';
-import { trackerRequest, trackerHttpError, trackerDiagnostic, trackerErrorMessages } from './trackerRequest.mjs';
+import { readCache as readJson, writeCache as saveJson } from '../cache/cacheStorage.mjs';
+import { trackerRequest, trackerHttpError, trackerDiagnostic, trackerErrorMessages } from '../trackers/trackerRequest.mjs';
 
 const agent = 'meiloorun-website/0.8.0';
 const types = ['shows', 'movies', 'anime'];
@@ -174,4 +176,22 @@ export async function syncSimkl({ clientId, accessToken, refreshToken, clientSec
     console.warn('Simkl feed unavailable. Check credentials or run npm run connect:simkl; keeping profile links.', failure);
     return { shows: blank('unavailable'), movies: blank('unavailable'), failure };
   }
+}
+
+export async function loadSimkl() {
+  const options = {
+    clientId: setting('SIMKL_CLIENT_ID'),
+    accessToken: setting('SIMKL_ACCESS_TOKEN'),
+    refreshToken: setting('SIMKL_REFRESH_TOKEN'),
+    clientSecret: setting('SIMKL_CLIENT_SECRET'),
+  };
+  if (!options.clientId || (!options.accessToken && !options.refreshToken)) return syncSimkl(options);
+  return cachedMediaFeed(`simkl-v1:${options.clientId}:${options.refreshToken || options.accessToken}`, 5 * 60000, async () => {
+    const feed = await syncSimkl(options);
+    if (feed.shows.state !== 'ready' || feed.movies.state !== 'ready') throw Object.assign(new Error('Simkl refresh failed'), feed.failure);
+    return feed;
+  }).catch(error => {
+    console.warn('Simkl feed unavailable; keeping profile links.', trackerDiagnostic(error));
+    return { shows: blank('unavailable'), movies: blank('unavailable') };
+  });
 }

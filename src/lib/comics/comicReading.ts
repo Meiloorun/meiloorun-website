@@ -1,15 +1,8 @@
 import { and, asc, count, eq, ilike, inArray, notExists, or, sql } from 'drizzle-orm';
 import type { NodePgDatabase } from 'drizzle-orm/node-postgres';
-import { databaseConnection } from '../db/client.ts';
-import { comicEvents, comicEventIssues as links, comicIssues } from '../db/schema.ts';
-import { setting } from './trackerRuntime.mjs';
+import { comicEvents, comicEventIssues as links, comicIssues } from '../../db/schema.ts';
 import type { ReadingPage, ReadingSummary } from './comicReadingTypes.ts';
 
-export function readingDatabase() {
-  const url = setting('DATABASE_URL');
-  if (!url) throw new Error('Reading database is not configured');
-  return databaseConnection(url).db;
-}
 
 export async function readingSummary(db: NodePgDatabase): Promise<ReadingSummary> {
   const rows = await db.select({
@@ -135,4 +128,3 @@ export async function markComicRead(db: NodePgDatabase, id: string, isRead: bool
     .returning({ id: comicIssues.id, isRead: comicIssues.isRead, readDate });
   return issue;
 }
-

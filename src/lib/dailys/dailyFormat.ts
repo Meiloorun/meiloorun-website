@@ -1,4 +1,4 @@
-import type { DailyGame, ParsedResult } from '../dailys/types.ts';
+import type { DailyGame, ParsedResult } from '../../dailys/types.ts';
 
 export const maxSubmission = 5000;
 export const maxAnswers = 3000;

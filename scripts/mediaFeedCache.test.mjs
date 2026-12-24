@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { cachedMediaFeed } from '../src/lib/mediaFeedCache.mjs';
-import { withTrackerRuntime } from '../src/lib/trackerRuntime.mjs';
+import { cachedMediaFeed } from '../src/lib/cache/mediaFeedCache.mjs';
+import { withTrackerRuntime } from '../src/lib/trackers/trackerRuntime.mjs';
 
 test('media caches share loads, preserve snapshots, expire and back off across requests', async () => {
   const values = new Map();

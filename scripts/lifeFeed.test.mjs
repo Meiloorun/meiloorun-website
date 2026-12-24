@@ -1,7 +1,10 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { lifeCalendarFeeds, lifeDays, lifeDayStart, normalizeLifeTask, calendarLifeDays, loadLifeData } from '../src/lib/lifeFeed.ts';
-import { withTrackerRuntime } from '../src/lib/trackerRuntime.mjs';
+import { lifeCalendarFeeds, calendarLifeDays } from '../src/lib/life/calendars.ts';
+import { lifeDays, lifeDayStart } from '../src/lib/life/lifeDates.ts';
+import { normalizeLifeTask } from '../src/lib/life/tasks.ts';
+import { loadLifeData } from '../src/lib/life/lifeFeed.ts';
+import { withTrackerRuntime } from '../src/lib/trackers/trackerRuntime.mjs';
 
 const now = new Date('2026-10-19T10:00:00Z');
 

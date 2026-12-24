@@ -1,3 +1,4 @@
+import { setting } from '../lib/trackers/trackerRuntime.mjs';
 import pg from 'pg';
 import { drizzle } from 'drizzle-orm/node-postgres';
 import { createDatabaseCache } from './cache.ts';
@@ -17,6 +18,12 @@ function openConnection(url: string) {
 export function databaseConnection(url: string) {
   if (!connections.has(url)) connections.set(url, openConnection(url));
   return connections.get(url)!;
+}
+
+export function requestDatabase() {
+  const url = setting('DATABASE_URL');
+  if (!url) throw new Error('Database is not configured');
+  return databaseConnection(url).db;
 }
 
 export async function closeDatabases() {

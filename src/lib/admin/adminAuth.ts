@@ -2,7 +2,7 @@ import { createHash, randomBytes, randomUUID, timingSafeEqual } from 'node:crypt
 import { and, desc, eq, gt, lt } from 'drizzle-orm';
 import type { NodePgDatabase } from 'drizzle-orm/node-postgres';
 import { TOTP } from 'otpauth';
-import { adminAuthState, adminSessions } from '../db/schema.ts';
+import { adminAuthState, adminSessions } from '../../db/schema.ts';
 import type { AdminSession } from './adminTypes.ts';
 
 export const adminSessionSeconds = 7 * 24 * 60 * 60;

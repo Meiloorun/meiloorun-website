@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { withNodeTrackerRuntime } from '../src/lib/nodeTrackerRuntime.mjs';
-import { trackerRuntime, setting } from '../src/lib/trackerRuntime.mjs';
-import { readCache } from '../src/lib/cacheStorage.mjs';
+import { withNodeTrackerRuntime } from '../src/lib/trackers/nodeTrackerRuntime.mjs';
+import { trackerRuntime, setting } from '../src/lib/trackers/trackerRuntime.mjs';
+import { readCache } from '../src/lib/cache/cacheStorage.mjs';
 import { closeDatabases } from '../src/db/client.ts';
 
 test('Node requests require PostgreSQL and isolate runtime settings', async () => {
