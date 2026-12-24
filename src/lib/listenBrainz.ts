@@ -7,7 +7,7 @@ type Listen = {
   track_metadata: {
     track_name: string;
     artist_name: string;
-    additional_info?: { origin_url?: string; spotify_id?: string };
+    additional_info?: { origin_url?: string; spotify_id?: string; artist_names?: string[] };
     mbid_mapping?: {
       recording_mbid?: string; artist_mbids?: string[];
       caa_release_mbid?: string; caa_id?: number;
@@ -28,6 +28,29 @@ async function listens(username: string, path: string): Promise<Listen[]> {
   return rows;
 }
 
+function artistCredits(track: Listen['track_metadata']) {
+  // Structured credits preserve names that contain commas.
+  const names = track.additional_info?.artist_names;
+  const credits = Array.isArray(names) && names.length && names.every(name => typeof name === 'string' && name.trim())
+    ? names : track.artist_name.split(',');
+  const ids = track.mbid_mapping?.artist_mbids;
+  const seen = new Set<string>();
+  return credits.flatMap((name, index) => {
+    const title = name.trim();
+    const key = title.toLowerCase();
+    if (!title || seen.has(key)) return [];
+    seen.add(key);
+    const mbid = ids?.length === credits.length ? ids[index] : undefined;
+    return [{ title, key, mbid }];
+  });
+}
+
+function artistLink({ title, mbid }: { title: string; mbid?: string }) {
+  return { title, href: mbid
+    ? `https://listenbrainz.org/artist/${encodeURIComponent(mbid)}/`
+    : `https://open.spotify.com/search/${encodeURIComponent(title)}` };
+}
+
 function trackEntry({ track_metadata: track, listened_at }: Listen): MediaEntry {
   const mapping = track.mbid_mapping;
   const spotify = [track.additional_info?.origin_url, track.additional_info?.spotify_id]
@@ -37,6 +60,7 @@ function trackEntry({ track_metadata: track, listened_at }: Listen): MediaEntry 
     : `https://open.spotify.com/search/${encodeURIComponent(track.artist_name + ' ' + track.track_name)}`;
   return {
     title: track.track_name, detail: track.artist_name, href: spotify || href,
+    artists: artistCredits(track).map(artistLink),
     date: listened_at ? new Date(listened_at * 1000).toISOString() : undefined,
     image: mapping?.caa_release_mbid && mapping.caa_id
       ? `https://coverartarchive.org/release/${encodeURIComponent(mapping.caa_release_mbid)}/${mapping.caa_id}-250.jpg` : undefined,
@@ -59,21 +83,19 @@ export async function listenBrainzNowPlaying(username: string): Promise<NowPlayi
 // days directly, advancing from the cutoff with the exclusive min_ts cursor.
 async function weeklyArtists(username: string): Promise<MediaEntry[]> {
   const cutoff = Math.floor(Date.now() / 1000) - 7 * 86400;
-  const artists = new Map<string, { title: string; count: number; href: string }>();
+  const artists = new Map<string, { title: string; count: number; mbid?: string }>();
   let cursor = cutoff;
   const limit = 1000;
   for (let page = 0; page < 10; page++) {
     const rows = await listens(username, `listens?count=${limit}&min_ts=${cursor}`);
     for (const { track_metadata: track, listened_at } of rows) {
       if (listened_at! <= cursor) continue;
-      const title = track.artist_name;
-      const key = title.toLowerCase();
-      const artist = artists.get(key);
-      if (artist) { artist.count++; continue; }
-      const ids = track.mbid_mapping?.artist_mbids;
-      const href = ids?.length === 1 ? `https://listenbrainz.org/artist/${encodeURIComponent(ids[0])}/`
-        : `https://open.spotify.com/search/${encodeURIComponent(title)}`;
-      artists.set(key, { title, href, count: 1 });
+      for (const { key, title, mbid } of artistCredits(track)) {
+        const artist = artists.get(key) ?? { title, count: 0, mbid };
+        artist.count++;
+        artist.mbid ??= mbid;
+        artists.set(key, artist);
+      }
     }
     if (rows.length < limit) break;
     const newest = rows[0].listened_at!;
@@ -81,15 +103,15 @@ async function weeklyArtists(username: string): Promise<MediaEntry[]> {
     cursor = newest;
   }
   return [...artists.values()].sort((a, b) => b.count - a.count).slice(0, 6)
-    .map(({ title, href, count }) => ({ title, href, detail: `${count} ${count === 1 ? 'play' : 'plays'} in the last 7 days` }));
+    .map(artist => ({ ...artistLink(artist), detail: `${artist.count} ${artist.count === 1 ? 'play' : 'plays'} in the last 7 days` }));
 }
 
 export async function loadListenBrainz(username: string): Promise<TrackerFeed> {
   const [history, artists] = await Promise.allSettled([
-    cachedMediaFeed(`listenbrainz-history:${username}`, 60000, async () => ({
+    cachedMediaFeed(`listenbrainz-history:v2:${username}`, 60000, async () => ({
       recent: (await listens(username, 'listens?count=6')).map(trackEntry), updatedAt: new Date().toISOString(),
     })),
-    cachedMediaFeed(`listenbrainz-artists:${username}`, 60000, () => weeklyArtists(username)),
+    cachedMediaFeed(`listenbrainz-artists:v2:${username}`, 60000, () => weeklyArtists(username)),
   ]);
   if (history.status === 'rejected') console.warn('ListenBrainz history unavailable.', trackerDiagnostic(history.reason));
   if (artists.status === 'rejected') console.warn('ListenBrainz artists unavailable.', trackerDiagnostic(artists.reason));

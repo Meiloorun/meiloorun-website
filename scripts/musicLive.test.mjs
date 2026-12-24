@@ -47,6 +47,36 @@ test('ListenBrainz uses public listens for history and weekly artists, and never
   assert.ok(!JSON.stringify([...values.values()]).includes('Live'));
 });
 
+test('ListenBrainz counts collaborators individually and links their names separately', async t => {
+  const env = { LISTENBRAINZ_USERNAME: 'collaborations' };
+  const storage = { get: async () => undefined, put: async () => {} };
+  const run = task => withTrackerRuntime({ env, storage }, task);
+  const source = run(() => musicTracker({ musicProvider: 'listenbrainz' }));
+  const listen = (artist_name, artist_mbids, artist_names) => ({
+    listened_at: Math.floor(Date.now() / 1000) - 60,
+    track_metadata: { track_name: 'Track', artist_name,
+      mbid_mapping: { artist_mbids }, additional_info: { artist_names } },
+  });
+  const rows = [
+    listen('Joji, 4batz', ['ambiguous']),
+    listen('Joji, Diplo', ['joji-id', 'diplo-id']),
+    listen(' joji, JOJI, '),
+    listen('Tyler, The Creator', ['tyler-id'], ['Tyler, The Creator']),
+  ];
+  t.mock.method(globalThis, 'fetch', async url => Response.json({
+    payload: { listens: url.endsWith('/playing-now') ? [rows[1]] : rows },
+  }));
+  const feed = await run(source.history);
+  assert.deepEqual(feed.topArtists.map(a => a.title), ['Joji', '4batz', 'Diplo', 'Tyler, The Creator']);
+  assert.equal(feed.topArtists[0].detail, '3 plays in the last 7 days');
+  assert.equal(feed.topArtists[0].href, 'https://listenbrainz.org/artist/joji-id/');
+  assert.equal(feed.topArtists[1].href, 'https://open.spotify.com/search/4batz');
+  assert.equal(feed.recent[0].artists[0].href, 'https://open.spotify.com/search/Joji');
+  const live = (await run(source.nowPlaying)).current[0];
+  assert.deepEqual(live.artists, feed.recent[1].artists);
+  assert.equal(live.artists[1].href, 'https://listenbrainz.org/artist/diplo-id/');
+});
+
 test('missing ListenBrainz username leaves music unconfigured without requesting another profile', async t => {
   const fetch = t.mock.method(globalThis, 'fetch', async () => { throw new Error('Unexpected request'); });
   const source = withTrackerRuntime({ env: {} }, () => musicTracker({ musicProvider: 'listenbrainz' }));
