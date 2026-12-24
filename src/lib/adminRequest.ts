@@ -33,7 +33,7 @@ export function sessionCookie(request: Request, token: string, clear = false) {
 }
 
 /** Limit request bodies before allocating/decoding the whole payload. */
-export async function adminBody(request: Request): Promise<Record<string, unknown>> {
+export async function adminBody(request: Request, maxBytes = 2048): Promise<Record<string, unknown>> {
   if (request.headers.get('Content-Type')?.split(';')[0].trim() !== 'application/json') throw new Error('JSON required');
   const reader = request.body?.getReader();
   if (!reader) throw new Error('Missing request body');
@@ -44,7 +44,7 @@ export async function adminBody(request: Request): Promise<Record<string, unknow
       const { done, value } = await reader.read();
       if (done) break;
       length += value.byteLength;
-      if (length > 2048) { await reader.cancel(); throw new Error('Request too large'); }
+      if (length > maxBytes) { await reader.cancel(); throw new Error('Request too large'); }
       chunks.push(value);
     }
     const value = JSON.parse(Buffer.concat(chunks).toString('utf8'));

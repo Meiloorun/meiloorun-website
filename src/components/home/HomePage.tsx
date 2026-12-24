@@ -206,6 +206,14 @@ export default function HomePage({ timeline }: { timeline?: ReactNode }) {
           >
             <ActionLink href="/life">FOR MY EYES ONLY</ActionLink>
           </InterestPanel>
+          <InterestPanel
+            number="04"
+            title="Dailys"
+            subtitle="Daily Games."
+            description="Just a place to store my score for dailys."
+          >
+            <ActionLink href="/dailys">I'm the dayliesttttt</ActionLink>
+          </InterestPanel>
         </div>
       </Section>
       <Section

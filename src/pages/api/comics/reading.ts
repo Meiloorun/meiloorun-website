@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
 import { markComicRead, readingDatabase, readingPage } from '../../../lib/comicReading.ts';
 import { adminWriteError } from '../../../lib/adminRequest.ts';
-import { todayInLondon } from '../../../lib/comicReadingTypes.ts';
+import { todayInLondon } from '../../../lib/londonDate.ts';
 
 export const prerender = false;
 const json = (body: unknown, status = 200) => Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } });

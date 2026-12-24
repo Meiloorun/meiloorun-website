@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react';
-import { marvelSource, todayInLondon, type ComicIssue, type ReadingPage, type ReadingSummary } from '../../lib/comicReadingTypes';
+import { marvelSource, type ComicIssue, type ReadingPage, type ReadingSummary } from '../../lib/comicReadingTypes';
+import { todayInLondon } from '../../lib/londonDate';
 import { comicWikiSearchUrl } from '../../lib/comicWiki';
 import ComicEventCard from './ComicEventCard';
 import styles from './ComicReadingChecklist.module.css';

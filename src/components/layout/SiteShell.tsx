@@ -3,7 +3,7 @@ import styles from './SiteShell.module.css';
 
 export interface SiteShellProps {
   name: string;
-  currentPage?: '/projects' | '/media' | '/life';
+  currentPage?: '/projects' | '/media' | '/life' | '/dailys';
   children: ReactNode;
   skipTo?: string;
   headerNote?: ReactNode;
@@ -29,6 +29,7 @@ export function SiteShell({
             { label: '02 / Projects', href: '/projects' },
             { label: '03 / Media', href: '/media' },
             { label: '04 / Life', href: '/life' },
+            { label: '05 / Dailys', href: '/dailys' },
           ].map(({ label, href }) => <a key={href} href={href} aria-current={href === currentPage ? 'page' : undefined}>{label}</a>)}
         </nav>
         {headerNote && <div className={styles.headerNote}>{headerNote}</div>}

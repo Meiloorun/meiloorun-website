@@ -1,12 +1,5 @@
 export const marvelSource = 'https://comicbookreadingorders.com/marvel/marvel-master-reading-order/';
 
-export function todayInLondon() {
-  const parts = new Intl.DateTimeFormat('en-GB', {
-    timeZone: 'Europe/London', year: 'numeric', month: '2-digit', day: '2-digit',
-  }).formatToParts(new Date());
-  return ['year', 'month', 'day'].map(type => parts.find(part => part.type === type)?.value).join('-');
-}
-
 export type ComicIssue = {
   id: string; title: string; year: string | null; chapter: string;
   description: string | null; readingNote: string | null;

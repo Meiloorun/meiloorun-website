@@ -16,7 +16,7 @@ export const onRequest = defineMiddleware((context, next) => {
   return withNodeTrackerRuntime(env, async () => {
     const path = context.url.pathname.replace(/\/+$/, '') || '/';
     const adminRoute = path === '/admin' || path.startsWith('/api/admin/') || path === '/life';
-    const personalizedPage = path === '/media/comics';
+    const personalizedPage = path === '/media/comics' || path === '/dailys';
     const mutation = path.startsWith('/api/') && !['GET', 'HEAD', 'OPTIONS'].includes(context.request.method);
     context.locals.adminSession = null;
     if (adminRoute || personalizedPage || mutation) {

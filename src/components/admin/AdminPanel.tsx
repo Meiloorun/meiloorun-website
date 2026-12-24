@@ -96,6 +96,7 @@ export default function AdminPanel({ initialStatus, initialError = '' }: { initi
         <MainGameSettings />
         <MusicSettingsForm />
         <div className={styles.tools}>
+          <a href="/dailys">Daily games ↗<small>Add games and record scores.</small></a>
           <a href="/life">Personal life dashboard<small>Today's calendar, tasks, and the week ahead.</small></a>
           <a href="/media/comics">Marvel reading checklist <span aria-hidden="true">↗</span><small>Mark issues read or unread.</small></a>
         </div>
