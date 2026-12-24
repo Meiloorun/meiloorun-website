@@ -76,6 +76,37 @@ test('ListenBrainz counts collaborators individually and links their names separ
   assert.equal(live.artists[1].href, 'https://listenbrainz.org/artist/diplo-id/');
 });
 
+test('ListenBrainz distinguishes idle playback from connection failures and recovers on the next check', async t => {
+  const env = { DATABASE_URL: 'postgres://localhost/music-test', LISTENBRAINZ_USERNAME: 'listener' };
+  t.mock.method(databaseConnection(env.DATABASE_URL).pool, 'query', async () => ({ rows: [['listenbrainz']] }));
+  const check = () => withTrackerRuntime({ env }, () => GET());
+  let payload = { listens: [] };
+  t.mock.method(globalThis, 'fetch', async () => {
+    if (payload instanceof Error) throw payload;
+    return Response.json({ payload });
+  });
+  for (const idle of [{ listens: [] }, { playing_now: false }]) {
+    payload = idle;
+    const response = await check();
+    assert.equal(response.status, 200);
+    const result = await response.json();
+    assert.equal(result.state, 'ready');
+    assert.deepEqual(result.current, []);
+  }
+  for (const failure of [new DOMException('timeout', 'TimeoutError'), new TypeError('network')]) {
+    payload = failure;
+    const response = await check();
+    assert.equal(response.status, 200);
+    assert.match(response.headers.get('Cache-Control'), /no-store/);
+    const result = await response.json();
+    assert.equal(result.state, 'unknown');
+    assert.equal(result.retryAfter, 60);
+    assert.deepEqual(result.current, []);
+  }
+  payload = { listens: [{ track_metadata: { track_name: 'Live', artist_name: 'Artist' } }] };
+  assert.equal((await (await check()).json()).current[0].title, 'Live');
+});
+
 test('missing ListenBrainz username leaves music unconfigured without requesting another profile', async t => {
   const fetch = t.mock.method(globalThis, 'fetch', async () => { throw new Error('Unexpected request'); });
   const source = withTrackerRuntime({ env: {} }, () => musicTracker({ musicProvider: 'listenbrainz' }));

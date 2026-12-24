@@ -11,7 +11,7 @@ export interface TrackerFeed {
   updatedAt?: string;
 }
 export interface NowPlayingFeed {
-  state: TrackerFeed['state'];
+  state: TrackerFeed['state'] | 'unknown';
   current: MediaEntry[];
   checkedAt: string;
   retryAfter?: number;

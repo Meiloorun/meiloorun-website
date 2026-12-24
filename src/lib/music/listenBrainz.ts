@@ -19,7 +19,8 @@ async function listens(username: string, path: string): Promise<Listen[]> {
   const url = `https://api.listenbrainz.org/1/user/${encodeURIComponent(username)}/${path}`;
   const result = await trackerRequest(url, {
     cache: 'no-store', headers: { 'User-Agent': 'Meiloorun/1.0 (https://meiloorun.gg)' },
-  }, { includeErrorMessages: true });
+  }, { includeErrorMessages: true, timeout: 20000 });
+  if (path === 'playing-now' && result?.payload?.playing_now === false) return [];
   const rows = result?.payload?.listens;
   if (!Array.isArray(rows) || rows.some(row => !row?.track_metadata?.track_name || !row.track_metadata.artist_name
     || (path !== 'playing-now' && !Number.isSafeInteger(row.listened_at)))) {
@@ -73,7 +74,12 @@ export async function listenBrainzNowPlaying(username: string): Promise<NowPlayi
     const rows = await listens(username, 'playing-now');
     return { state: 'ready', current: rows.slice(0, 1).map(trackEntry), checkedAt };
   } catch (error) {
-    console.warn('ListenBrainz playback unavailable.', trackerDiagnostic(error));
+    const diagnostic = trackerDiagnostic(error);
+    if (diagnostic.code === 'timeout' || diagnostic.code === 'network') {
+      // No current observation. Never infer stopped playback or replay an old song.
+      return { state: 'unknown', current: [], checkedAt, retryAfter: 60 };
+    }
+    console.warn('ListenBrainz playback unavailable.', diagnostic);
     const delay = Number((error as { retryDelay?: number }).retryDelay) || 0;
     return { state: 'unavailable', current: [], checkedAt, retryAfter: Math.max(60, Math.ceil(delay / 1000)) };
   }
@@ -110,8 +116,9 @@ export async function loadListenBrainz(username: string): Promise<TrackerFeed> {
   const [history, artists] = await Promise.allSettled([
     cachedMediaFeed(`listenbrainz-history:v2:${username}`, 60000, async () => ({
       recent: (await listens(username, 'listens?count=6')).map(trackEntry), updatedAt: new Date().toISOString(),
-    })),
-    cachedMediaFeed(`listenbrainz-artists:v2:${username}`, 60000, () => weeklyArtists(username)),
+    }), { previousKey: `listenbrainz-history:${username}`, timeoutBackoff: 60000 }),
+    cachedMediaFeed(`listenbrainz-artists:v2:${username}`, 60000, () => weeklyArtists(username),
+      { previousKey: `listenbrainz-artists:${username}`, timeoutBackoff: 60000 }),
   ]);
   if (history.status === 'rejected') console.warn('ListenBrainz history unavailable.', trackerDiagnostic(history.reason));
   if (artists.status === 'rejected') console.warn('ListenBrainz artists unavailable.', trackerDiagnostic(artists.reason));

@@ -5,7 +5,10 @@ import MusicPage from '../../components/media/MusicPage';
 import NowPlaying from '../../components/media/NowPlaying';
 import PageLayout from '../../layouts/PageLayout.astro';
 const tracker = await configuredMusicTracker();
-const [feed, nowPlaying] = await Promise.all([tracker.history(), tracker.nowPlaying()]);
+// Last.fm shares its in-flight history request. ListenBrainz playback is independent.
+const [feed, nowPlaying] = await Promise.all([
+  tracker.history(), tracker.name === 'Last.fm' ? tracker.nowPlaying() : null,
+]);
 ---
 
 <PageLayout title="Music | Meiloorun" description="Meiloorun's music: favourites, trackers, and recent activity.">

@@ -5,7 +5,8 @@ export async function trackerRequest(url, init, { includeErrorMessages = false, 
     response = await fetch(url, { ...init, signal: AbortSignal.timeout(timeout) });
   } catch (cause) {
     throw Object.assign(new Error('Tracker connection failed'), {
-      code: cause?.name === 'TimeoutError' || cause?.name === 'AbortError' ? 'timeout' : 'network',
+      code: cause?.name === 'TimeoutError' || cause?.name === 'AbortError' ||
+        cause?.cause?.code === 'UND_ERR_CONNECT_TIMEOUT' ? 'timeout' : 'network',
     });
   }
   if (!response.ok) throw await trackerHttpError(response, {
@@ -69,6 +70,8 @@ export function trackerDiagnostic(error) {
     error.upstreamMessages.map(message => ({ message })) : []);
   return {
     code: allowed.includes(error?.code) ? error.code : 'unknown',
+    ...(error?.code === 'cache-backoff' && allowed.includes(error.failureCode) ? { failureCode: error.failureCode } : {}),
+    ...(error?.code === 'cache-backoff' && Number.isSafeInteger(error.retrySeconds) ? { retrySeconds: error.retrySeconds } : {}),
     ...(Number.isInteger(error?.httpStatus) && error.httpStatus >= 100 && error.httpStatus <= 599 ? { httpStatus: error.httpStatus } : {}),
     ...(['json', 'other'].includes(error?.responseType) ? { responseType: error.responseType } : {}),
     ...(messages.length ? { upstreamMessages: messages } : {}),
