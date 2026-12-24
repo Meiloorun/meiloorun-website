@@ -1,24 +1,8 @@
-import { useId, type ReactNode } from 'react';
+import { Fragment, useId, type ReactNode } from 'react';
 import { ActionLink } from './ActionLink';
 import styles from './TrackerPanel.module.css';
 
-export interface MediaEntry {
-  title: string; href: string; image?: string; detail?: string; date?: string;
-}
-export interface TrackerFeed {
-  state: 'unconfigured' | 'ready' | 'unavailable';
-  current: MediaEntry[];
-  recent: MediaEntry[];
-  topArtists?: MediaEntry[];
-  topArtistsState?: TrackerFeed['state'];
-  updatedAt?: string;
-}
-export interface NowPlayingFeed {
-  state: TrackerFeed['state'];
-  current: MediaEntry[];
-  checkedAt: string;
-  retryAfter?: number;
-}
+import type { MediaEntry, TrackerFeed } from '../../lib/media/feed.ts';
 
 /** Always retains an external link, whether displaying a feed, an embed, or neither. */
 export function TrackerPanel({ name, profileUrl, feed, currentLabel = 'Currently consuming',
@@ -61,7 +45,12 @@ export function EntryList({ entries, empty }: { entries: MediaEntry[]; empty: st
     <li key={`${entry.href}-${index}`}>
       {entry.image && <img src={entry.image} alt="" width={70} height={96} loading="lazy" />}
       <div><a href={entry.href} target="_blank" rel="noopener noreferrer">{entry.title}<span className={styles.srOnly}> (opens in a new tab)</span></a>
-        {entry.detail && <p>{entry.detail}</p>}
+        {entry.artists?.length ? <p>{entry.artists.map((artist, i) => (
+          <Fragment key={artist.title}>
+            {i > 0 && ', '}
+            <a href={artist.href} target="_blank" rel="noopener noreferrer">{artist.title}<span className={styles.srOnly}> (opens in a new tab)</span></a>
+          </Fragment>
+        ))}</p> : entry.detail && <p>{entry.detail}</p>}
         {entry.date && <time dateTime={entry.date}>{new Date(entry.date).toLocaleDateString('en-GB', { timeZone: 'UTC' })}</time>}
       </div>
     </li>)}</ul> : <p className={styles.empty}>{empty}</p>;

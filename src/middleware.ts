@@ -1,8 +1,9 @@
 import { defineMiddleware } from 'astro:middleware';
 import process from 'node:process';
-import { withNodeTrackerRuntime } from './lib/nodeTrackerRuntime.mjs';
-import { findAdminSession } from './lib/adminAuth';
-import { adminDatabase, adminToken, adminWriteError, currentAdminConfig, sameOriginError } from './lib/adminRequest';
+import { withNodeTrackerRuntime } from './lib/trackers/nodeTrackerRuntime.mjs';
+import { findAdminSession } from './lib/admin/adminAuth';
+import { requestDatabase } from './db/client.ts';
+import { adminToken, adminWriteError, currentAdminConfig, sameOriginError } from './lib/admin/adminRequest';
 
 // Development uses local .env files. Production reads Railway runtime variables.
 // Neither source is passed to the client or required to render static build routes.
@@ -16,14 +17,14 @@ export const onRequest = defineMiddleware((context, next) => {
   return withNodeTrackerRuntime(env, async () => {
     const path = context.url.pathname.replace(/\/+$/, '') || '/';
     const adminRoute = path === '/admin' || path.startsWith('/api/admin/') || path === '/life';
-    const personalizedPage = path === '/media/comics';
+    const personalizedPage = path === '/media/comics' || path === '/dailys';
     const mutation = path.startsWith('/api/') && !['GET', 'HEAD', 'OPTIONS'].includes(context.request.method);
     context.locals.adminSession = null;
     if (adminRoute || personalizedPage || mutation) {
       try {
         const config = currentAdminConfig();
         const token = adminToken(context.request);
-        if (config && token) context.locals.adminSession = await findAdminSession(adminDatabase(), config, token);
+        if (config && token) context.locals.adminSession = await findAdminSession(requestDatabase(), config, token);
       } catch {
         // Public reading remains available if optional admin access cannot be checked.
         // Admin routes and writes still fail closed.

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { cachedGameMetadata } from '../src/lib/gameMetadataCache.mjs';
-import { withTrackerRuntime } from '../src/lib/trackerRuntime.mjs';
+import { cachedGameMetadata } from '../src/lib/games/gameMetadataCache.mjs';
+import { withTrackerRuntime } from '../src/lib/trackers/trackerRuntime.mjs';
 
 test('game metadata persists, invalidates, shares requests and recovers from failures', async () => {
   const values = new Map();

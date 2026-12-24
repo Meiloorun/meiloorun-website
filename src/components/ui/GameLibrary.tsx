@@ -1,5 +1,5 @@
-import { formatGamePlaytime, gameCollectionUrl, type GameLibrary as LibraryData, type LibraryGame } from '../../lib/gameLibrary';
-import type { LibraryGameArtwork } from '../../lib/igdb';
+import { formatGamePlaytime, gameCollectionUrl, type GameLibrary as LibraryData, type LibraryGame } from '../../lib/games/gameLibrary';
+import type { LibraryGameArtwork } from '../../lib/games/igdb';
 import { ActionLink } from './ActionLink';
 import styles from './GameLibrary.module.css';
 

@@ -1,12 +1,13 @@
 ---
 export const prerender = false;
-import { setting } from '../../lib/trackerRuntime.mjs';
+import { setting } from '../../lib/trackers/trackerRuntime.mjs';
 import ComicsPage from '../../components/media/ComicsPage';
 import PageLayout from '../../layouts/PageLayout.astro';
 import ComicReadingChecklist from '../../components/media/ComicReadingChecklist';
-import { readingDatabase, readingSummary } from '../../lib/comicReading';
+import { requestDatabase } from '../../db/client.ts';
+import { readingSummary } from '../../lib/comics/comicReading';
 
-const summary = await readingSummary(readingDatabase()).catch(() => undefined);
+const summary = await readingSummary(requestDatabase()).catch(() => undefined);
 
 ---
 

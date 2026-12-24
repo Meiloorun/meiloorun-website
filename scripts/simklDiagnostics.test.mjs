@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { oauthRequest, syncSimkl } from '../src/lib/simkl.mjs';
-import { withTrackerRuntime } from '../src/lib/trackerRuntime.mjs';
+import { oauthRequest, syncSimkl } from '../src/lib/media/simkl.mjs';
+import { withTrackerRuntime } from '../src/lib/trackers/trackerRuntime.mjs';
 
 test('Simkl OAuth polling retains error codes and sync retains redacted authentication diagnostics', async () => {
   const originalFetch = globalThis.fetch;

@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { loadTwitterFeed } from '../../../lib/twitterFeed';
+import { loadTwitterFeed } from '../../../lib/social/twitterFeed';
 
 export const prerender = false;
 export const GET: APIRoute = async () => {

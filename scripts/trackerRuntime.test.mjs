@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { withTrackerRuntime, setting } from '../src/lib/trackerRuntime.mjs';
-import { cachedMediaFeed } from '../src/lib/mediaFeedCache.mjs';
-import { readCache, writeCache } from '../src/lib/cacheStorage.mjs';
+import { withTrackerRuntime, setting } from '../src/lib/trackers/trackerRuntime.mjs';
+import { cachedMediaFeed } from '../src/lib/cache/mediaFeedCache.mjs';
+import { readCache, writeCache } from '../src/lib/cache/cacheStorage.mjs';
 
 const storage = values => ({
   get: async key => structuredClone(values.get(key)),

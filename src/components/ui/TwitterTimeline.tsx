@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { ActionLink } from './ActionLink';
-import { twitterUsername } from '../../lib/twitterTypes';
-import type { TwitterFeed } from '../../lib/twitterTypes';
+import { twitterUsername } from '../../lib/social/twitterTypes';
+import type { TwitterFeed } from '../../lib/social/twitterTypes';
 import styles from './TwitterTimeline.module.css';
 
 /** Fetches public, server-cached posts from our endpoint. */

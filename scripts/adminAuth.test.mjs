@@ -4,8 +4,8 @@ import { PGlite } from '@electric-sql/pglite';
 import { drizzle } from 'drizzle-orm/pglite';
 import { migrate } from 'drizzle-orm/pglite/migrator';
 import { adminAuthState, adminSessions } from '../src/db/schema.ts';
-import { adminConfig, authenticator, findAdminSession, listAdminSessions, loginAdmin, recoveryHash, revokeAdminSessions } from '../src/lib/adminAuth.ts';
-import { adminBody, adminCookieName, adminToken, adminWriteError, sameOriginError, sessionCookie } from '../src/lib/adminRequest.ts';
+import { adminConfig, authenticator, findAdminSession, listAdminSessions, loginAdmin, recoveryHash, revokeAdminSessions } from '../src/lib/admin/adminAuth.ts';
+import { adminBody, adminCookieName, adminToken, adminWriteError, sameOriginError, sessionCookie } from '../src/lib/admin/adminRequest.ts';
 
 // Public RFC 6238 test secret; never a real credential.
 const secret = 'GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ';

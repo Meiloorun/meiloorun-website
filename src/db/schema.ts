@@ -1,14 +1,30 @@
 import { sql } from 'drizzle-orm';
-import { boolean, check, index, integer, jsonb, pgTable, primaryKey, text, timestamp } from 'drizzle-orm/pg-core';
+import { boolean, check, date, index, integer, jsonb, pgTable, primaryKey, text, timestamp, uniqueIndex } from 'drizzle-orm/pg-core';
+
+export const dailyResults = pgTable('daily_results', {
+  id: integer('id').primaryKey().generatedAlwaysAsIdentity(),
+  gameId: text('game_id').notNull(),
+  playedOn: date('played_on').notNull(),
+  puzzle: text('puzzle').notNull().default(''),
+  score: text('score').notNull(),
+  grid: text('grid').notNull().default(''),
+  submission: text('submission').notNull().default(''),
+  answers: jsonb('answers').$type<string[]>().notNull().default([]),
+  data: jsonb('data').$type<Record<string, unknown>>().notNull().default({}),
+  createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).defaultNow().notNull(),
+}, table => [uniqueIndex('daily_game_date').on(table.gameId, table.playedOn)]);
 
 /** A single row for owner-managed site settings, independent of cached API data. */
 export const siteSettings = pgTable('site_settings', {
   id: text('id').primaryKey().default('main'),
   mainGameId: integer('main_game_id'),
+  musicProvider: text('music_provider', { enum: ['listenbrainz', 'lastfm'] }).default('listenbrainz').notNull(),
   updatedAt: timestamp('updated_at', { withTimezone: true }).defaultNow().notNull(),
 }, table => [
   check('site_settings_singleton', sql`${table.id} = 'main'`),
   check('site_settings_positive_game_id', sql`${table.mainGameId} > 0`),
+  check('site_settings_music_provider', sql`${table.musicProvider} in ('listenbrainz', 'lastfm')`),
 ]);
 
 /** Private tracker snapshots, retry state, and Simkl synchronization records. */

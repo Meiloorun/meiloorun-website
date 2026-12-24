@@ -1,0 +1,13 @@
+---
+export const prerender = false;
+import PageLayout from '../layouts/PageLayout.astro';
+import DailysPage from '../components/dailys/DailysPage';
+import { requestDatabase } from '../db/client.ts';
+import { dailyHistory } from '../lib/dailys/dailys';
+
+const history = await dailyHistory(requestDatabase(), Astro.url.searchParams, !!Astro.locals.adminSession).catch(() => null);
+if (!history) Astro.response.status = 503;
+---
+<PageLayout title="Daily games | Meiloorun" description="My daily puzzle scores, grids and answers.">
+  <DailysPage client:load history={history} canEdit={!!Astro.locals.adminSession} />
+</PageLayout>

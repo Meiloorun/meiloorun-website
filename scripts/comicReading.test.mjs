@@ -5,9 +5,9 @@ import { drizzle } from 'drizzle-orm/pglite';
 import { migrate } from 'drizzle-orm/pglite/migrator';
 import { eq } from 'drizzle-orm';
 import { comicEvents, comicEventIssues, comicIssues } from '../src/db/schema.ts';
-import { markComicRead, readingPage, readingSummary } from '../src/lib/comicReading.ts';
-import { marvelSource } from '../src/lib/comicReadingTypes.ts';
-import { withTrackerRuntime } from '../src/lib/trackerRuntime.mjs';
+import { markComicRead, readingPage, readingSummary } from '../src/lib/comics/comicReading.ts';
+import { marvelSource } from '../src/lib/comics/comicReadingTypes.ts';
+import { withTrackerRuntime } from '../src/lib/trackers/trackerRuntime.mjs';
 import { PUT } from '../src/pages/api/comics/reading.ts';
 
 const issue = (id, position = 1, chapter = 'part-1') => ({

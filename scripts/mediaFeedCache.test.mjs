@@ -1,7 +1,30 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { cachedMediaFeed } from '../src/lib/mediaFeedCache.mjs';
-import { withTrackerRuntime } from '../src/lib/trackerRuntime.mjs';
+import { cachedMediaFeed } from '../src/lib/cache/mediaFeedCache.mjs';
+import { withTrackerRuntime } from '../src/lib/trackers/trackerRuntime.mjs';
+import { trackerDiagnostic } from '../src/lib/trackers/trackerRequest.mjs';
+
+test('a previous key covers cold timeouts until a fresh feed replaces it', async t => {
+  const values = new Map();
+  const storage = { get: async key => values.get(key), put: async (key, value) => values.set(key, value) };
+  let now = Date.now();
+  t.mock.method(Date, 'now', () => now);
+  const cache = (key, load, options) => withTrackerRuntime({ env: {}, storage },
+    () => cachedMediaFeed(key, 60000, load, options));
+  await cache('old', async () => 'saved');
+  now += 60001;
+  const fail = async () => { throw Object.assign(new Error('timeout'), { code: 'timeout' }); };
+  await assert.rejects(cache('new', fail, { timeoutBackoff: 60000 }));
+  await assert.rejects(cache('new', fail), error => {
+    assert.deepEqual(trackerDiagnostic(error), { code: 'cache-backoff', failureCode: 'timeout', retrySeconds: 60 });
+    return true;
+  });
+  const options = { previousKey: 'old', timeoutBackoff: 60000 };
+  assert.equal(await cache('new', async () => 'too early', options), 'saved');
+  now += 60001;
+  assert.equal(await cache('new', async () => 'fresh', options), 'fresh');
+  assert.equal(await cache('new', fail, options), 'fresh');
+});
 
 test('media caches share loads, preserve snapshots, expire and back off across requests', async () => {
   const values = new Map();

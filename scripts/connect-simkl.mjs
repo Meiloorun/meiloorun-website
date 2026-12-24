@@ -1,6 +1,6 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { setTimeout } from 'node:timers/promises';
-import { oauthRequest } from '../src/lib/simkl.mjs';
+import { oauthRequest } from '../src/lib/media/simkl.mjs';
 
 try {
   try { process.loadEnvFile('.env'); } catch (error) { if (error.code !== 'ENOENT') throw error; }

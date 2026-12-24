@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { parseMubarakSchedule, loadPrayerTimes, prayerTimesSource } from '../src/lib/prayerTimes.ts';
-import { withTrackerRuntime } from '../src/lib/trackerRuntime.mjs';
+import { parseMubarakSchedule, loadPrayerTimes, prayerTimesSource } from '../src/lib/life/prayerTimes.ts';
+import { withTrackerRuntime } from '../src/lib/trackers/trackerRuntime.mjs';
 
 const names = ['Fajr', 'Zuhr', 'Asr', 'Maghrib', 'Isha'];
 const items = times => names.map((name, index) => `<li>${times[index].replace(':', '<span>:</span>')} <span class="time--name">${name}</span></li>`).join('');

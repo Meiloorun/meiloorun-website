@@ -80,11 +80,11 @@ export default function ProjectsPage() {
           <Project
             title="Lightsaber Duelists"
             number="03"
-            status="Research phase"
+            status="In Development"
             description="A s&box game that lets you duel with lightsabers with others with deep mechanics."
             tags={['s&box', 'C#', 'Source 2 Engine', 'Game Development']}
           >
-            <p className={styles.projectNote}>I'm still learning s&box engine for this one</p>
+            <p className={styles.projectNote}>I'm learning the s&box alongside creating the game. </p>
           </Project>
           <Project
             title="UNTITLED GAME"

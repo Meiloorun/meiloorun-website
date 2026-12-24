@@ -1,5 +1,5 @@
 ﻿import { useId, useState, type ReactNode } from 'react';
-import type { ComicEvent, ComicIssue } from '../../lib/comicReadingTypes';
+import type { ComicEvent, ComicIssue } from '../../lib/comics/comicReadingTypes';
 import styles from './ComicEventCard.module.css';
 
 type Props = {

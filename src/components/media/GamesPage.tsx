@@ -1,9 +1,10 @@
 import { MediaLayout } from './MediaLayout';
 import { Section } from '../ui/Section';
 import { GameLibrary } from '../ui/GameLibrary';
-import { gameCollectionUrl, type GameLibrary as LibraryData } from '../../lib/gameLibrary';
-import type { LibraryGameArtwork } from '../../lib/igdb';
-import { GameShowcase, type GameResult } from '../ui/GameShowcase';
+import { gameCollectionUrl, type GameLibrary as LibraryData } from '../../lib/games/gameLibrary';
+import type { LibraryGameArtwork } from '../../lib/games/igdb';
+import { GameShowcase } from '../ui/GameShowcase';
+import type { GameResult } from '../../lib/games/igdb.ts';
 import { TwitchStream } from '../ui/TwitchStream';
 import { YouTubePlaylist } from '../ui/YouTubePlaylist';
 import { MediaSectionDecorations } from './MediaSectionDecorations';
